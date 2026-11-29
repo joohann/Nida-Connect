@@ -248,3 +248,10 @@
 "style.time.short" = "Time";
 "settings.pauseMedia" = "Pause music";
 "settings.pauseMediaHelp" = "While the pre-adhan or the adhan plays, music and video in other apps pause and then continue.";
+
+/* Donate button */
+"donate.button" = "Support the developer";
+"donate.redirect" = "You'll be redirected to PayPal to complete your donation. The payment page opens in your browser.";
+"donate.note" = "Majikan is the developer's nickname behind several open-source projects.";
+"donate.continue" = "Continue";
+"donate.contact" = "Contact me";

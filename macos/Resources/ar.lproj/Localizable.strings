@@ -247,3 +247,10 @@
 "style.time.short" = "الوقت";
 "settings.pauseMedia" = "إيقاف الموسيقى مؤقتًا";
 "settings.pauseMediaHelp" = "أثناء ما قبل الأذان أو الأذان تتوقف الموسيقى والفيديو في التطبيقات الأخرى مؤقتًا ثم تستأنف.";
+
+/* Donate button */
+"donate.button" = "ادعم المطوّر";
+"donate.redirect" = "ستتم إعادة توجيهك إلى PayPal لإتمام تبرعك. تُفتح صفحة الدفع في متصفحك.";
+"donate.note" = "Majikan هو الاسم المستعار للمطوّر الذي يقف وراء عدة مشاريع مفتوحة المصدر.";
+"donate.continue" = "متابعة";
+"donate.contact" = "تواصل معي";

@@ -247,3 +247,10 @@
 "style.time.short" = "Jam";
 "settings.pauseMedia" = "Jeda musik";
 "settings.pauseMediaHelp" = "Selama pra-azan atau azan, musik dan video di aplikasi lain dijeda lalu dilanjutkan.";
+
+/* Donate button */
+"donate.button" = "Dukung pengembang";
+"donate.redirect" = "Kamu akan diarahkan ke PayPal untuk menyelesaikan donasimu. Halaman pembayaran terbuka di browsermu.";
+"donate.note" = "Majikan adalah nama panggilan pengembang di balik beberapa proyek sumber terbuka.";
+"donate.continue" = "Lanjutkan";
+"donate.contact" = "Hubungi saya";

@@ -247,3 +247,10 @@
 "style.time.short" = "Tijd";
 "settings.pauseMedia" = "Muziek pauzeren";
 "settings.pauseMediaHelp" = "Tijdens de pre-adhan of de adhan pauzeren muziek en video in andere apps en gaan daarna verder.";
+
+/* Donate button */
+"donate.button" = "Steun de ontwikkelaar";
+"donate.redirect" = "Je wordt doorgestuurd naar PayPal om je donatie af te ronden. De betaalpagina opent in je browser.";
+"donate.note" = "Majikan is de bijnaam van de ontwikkelaar achter diverse open-source projecten.";
+"donate.continue" = "Doorgaan";
+"donate.contact" = "Neem contact op";

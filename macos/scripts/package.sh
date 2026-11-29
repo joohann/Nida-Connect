@@ -99,8 +99,7 @@ cat > appcast.xml <<XML
       <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>$(cfg minimumMacOS)</sparkle:minimumSystemVersion>
       <sparkle:fullReleaseNotesLink>$(expand "$(cfg update.releaseNotesUrl)" "$VERSION")</sparkle:fullReleaseNotesLink>
-      <description sparkle:format="markdown"><![CDATA[
-$NOTES
+      <description sparkle:format="markdown"><![CDATA[$NOTES
 ]]></description>
       <enclosure url="$(expand "$(cfg update.downloadUrl)" "$VERSION")" type="application/octet-stream" $ENCLOSURE/>
     </item>

@@ -201,13 +201,7 @@ public sealed partial class SettingsWindow : Window
         var quit = new Button { Content = l.T("action.quit", config.DisplayName) };
         quit.Click += (_, _) => Application.Current.Exit();
         Sections.Children.Add(SettingsCard.Create("\uE7E8", l.T("action.quit", config.DisplayName), null, quit));
-        Sections.Children.Add(new TextBlock
-        {
-            Text = $"{config.DisplayName} · {l.T("settings.version", config.Version)}",
-            Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"],
-            Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["TextFillColorSecondaryBrush"],
-            Margin = new Thickness(2, 12, 0, 0),
-        });
+        Sections.Children.Add(new DonateFooter(config.Support, l).Create($"{config.DisplayName} · {l.T("settings.version", config.Version)}"));
 
         homeAssistant.Changed += Refresh;
         Closed += (_, _) => homeAssistant.Changed -= Refresh;

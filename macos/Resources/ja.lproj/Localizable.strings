@@ -247,3 +247,10 @@
 "style.time.short" = "時刻";
 "settings.pauseMedia" = "音楽を一時停止";
 "settings.pauseMediaHelp" = "プレ・アザーンやアザーンの再生中は、他のアプリの音楽や動画を一時停止し、その後再開します。";
+
+/* Donate button */
+"donate.button" = "開発者を支援";
+"donate.redirect" = "寄付を完了するために PayPal に移動します。支払いページはブラウザで開きます。";
+"donate.note" = "Majikan は、いくつかのオープンソースプロジェクトを手がける開発者のニックネームです。";
+"donate.continue" = "続ける";
+"donate.contact" = "お問い合わせ";

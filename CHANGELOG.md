@@ -1,0 +1,28 @@
+# Changelog
+
+One changelog for both apps. Each version has a section `## [<version>] - <date>` with `### Mac` and `### Windows`;
+their own headings are `####`. Earlier versions: [`macos/CHANGELOG.md`](macos/CHANGELOG.md) (up to 1.4.2) and
+[`windows/CHANGELOG.md`](windows/CHANGELOG.md) (0.1.0).
+
+## [1.5.0] - 2026-11-29
+
+### Mac
+
+#### New
+
+- **Support the developer.** A button at the bottom of the settings. It first tells you that PayPal opens in your browser; only Continue opens the donation page.
+
+#### Changed
+
+- **One home for Mac and Windows.** Both apps now come from one repository with one version number. Updates keep coming by themselves; your settings, sign-in and permissions stay.
+- **Quit with the other settings.** Quit is now a row under General, and the version is at the bottom of the settings.
+
+### Windows
+
+#### New
+
+- **Support the developer.** A button at the bottom of the settings. It first tells you that PayPal opens in your browser; only Continue opens the donation page.
+
+#### Changed
+
+- **One home for Mac and Windows.** Both apps now come from one repository with one version number. Updates keep coming by themselves; your settings and sign-in stay.

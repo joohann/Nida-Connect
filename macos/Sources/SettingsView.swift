@@ -8,6 +8,7 @@ struct SettingsView: View {
     @Environment(\.openWindow) private var openWindow
 
     @State var advanced = false
+    @State private var confirmsDonation = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -112,7 +113,6 @@ struct SettingsView: View {
                         SettingsSwitch(isOn: binding(\.checkForUpdates))
                     }
                     HStack {
-                        Text(l.t("settings.version", model.config.version)).font(.caption2).foregroundStyle(.secondary)
                         Spacer()
                         Button(l.t("action.checkNow"), action: model.checkForUpdates).controlSize(.mini).fixedSize()
                     }
@@ -122,16 +122,26 @@ struct SettingsView: View {
                 SettingsRow(symbol: "wand.and.stars", tint: .purple, title: l.t("settings.runSetup")) {
                     Button(l.t("action.open")) { openSetup(.welcome) }.controlSize(.mini).fixedSize()
                 }
+                SettingsDivider()
+                SettingsRow(symbol: "power", tint: .red, title: l.t("action.quit", model.config.displayName)) {
+                    Button(l.t("action.quit", model.config.displayName)) { NSApp.terminate(nil) }
+                        .controlSize(.mini).fixedSize()
+                }
             }
             advancedSection
-            HStack {
-                if !model.config.updatesEnabled {
-                    Text(l.t("settings.version", model.config.version)).font(.caption).foregroundStyle(.tertiary)
-                }
-                Spacer()
-                Button(l.t("action.quit", model.config.displayName)) { NSApp.terminate(nil) }.controlSize(.small)
+            DonateFooter(support: model.config.support, l: l,
+                         nameAndVersion: "\(model.config.displayName) · \(l.t("settings.version", model.config.version))") {
+                withAnimation(.easeOut(duration: 0.12)) { confirmsDonation = true }
             }
-            .padding(.top, 10)
+        }
+        .overlay {
+            if confirmsDonation {
+                DonateConfirmation(support: model.config.support, l: l) {
+                    withAnimation(.easeIn(duration: 0.12)) { confirmsDonation = false }
+                }
+                .padding(-14)
+                .transition(.opacity)
+            }
         }
     }
 

@@ -247,3 +247,10 @@
 "style.time.short" = "Saat";
 "settings.pauseMedia" = "Müziği duraklat";
 "settings.pauseMediaHelp" = "Ezan öncesi veya ezan çalarken diğer uygulamalardaki müzik ve video duraklar, sonra devam eder.";
+
+/* Donate button */
+"donate.button" = "Geliştiriciyi destekle";
+"donate.redirect" = "Bağışını tamamlamak için PayPal'a yönlendirileceksin. Ödeme sayfası tarayıcında açılır.";
+"donate.note" = "Majikan, birçok açık kaynak projenin arkasındaki geliştiricinin takma adıdır.";
+"donate.continue" = "Devam";
+"donate.contact" = "Bana ulaş";

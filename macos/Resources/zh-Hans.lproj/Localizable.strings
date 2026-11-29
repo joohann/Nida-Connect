@@ -247,3 +247,10 @@
 "style.time.short" = "时间";
 "settings.pauseMedia" = "暂停音乐";
 "settings.pauseMediaHelp" = "播放预宣礼或宣礼时，其他应用中的音乐和视频会暂停，之后继续播放。";
+
+/* Donate button */
+"donate.button" = "支持开发者";
+"donate.redirect" = "你将被转到 PayPal 完成捐赠。付款页面会在浏览器中打开。";
+"donate.note" = "Majikan 是多个开源项目背后开发者的昵称。";
+"donate.continue" = "继续";
+"donate.contact" = "联系我";
