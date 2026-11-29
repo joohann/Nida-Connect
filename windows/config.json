@@ -1,0 +1,32 @@
+{
+  "appName": "Nida Connect",
+  "executableName": "NidaConnect",
+  "appId": "nl.majikan.nidaconnect",
+  "version": "0.1.0",
+  "minimumWindows": "10.0.22000.0",
+  "repository": "joohann/Nida-Connect-Windows",
+  "homeAssistant": {
+    "integrationDomain": "nida",
+    "reconnectSeconds": 5,
+    "maxReconnectSeconds": 300,
+    "loginPort": 47815
+  },
+  "away": {
+    "distanceKm": 15,
+    "aladhanUrl": "https://api.aladhan.com/v1"
+  },
+  "standalone": {
+    "soundLibraryUrl": "https://nida.majikan.nl/sounds",
+    "placeSearchUrl": "https://geocoding-api.open-meteo.com/v1/search"
+  },
+  "update": {
+    "feedUrl": "https://raw.githubusercontent.com/{repository}/main/appcast.xml",
+    "downloadUrl": "https://github.com/{repository}/releases/download/v{version}/{executableName}-{version}-setup-{arch}.exe",
+    "releaseNotesUrl": "https://github.com/{repository}/releases/tag/v{version}",
+    "publicKey": "NdEerpZ5zdigBDLTH4peo+Hx0WuLjZ3XY42JCVzBET4=",
+    "keyAccount": "nl.majikan.nidaconnect.windows",
+    "checkSeconds": 86400,
+    "sparkleVersion": "2.10.1",
+    "sparkleSha256": "1a856d2a9edb8e628de88121d7be04cf0e2167f8641650b78fca00b14244cf27"
+  }
+}
