@@ -10,7 +10,8 @@ namespace NidaConnect.App.Tray;
 /// Nida's icon in the notification area, in the label's colours: the taskbar's own colour, orange, red, or gold
 /// at the adhan. It shows the mosque, or with the countdown and prayer time styles a short figure such as "47"
 /// (Windows gives apps no room for text in the taskbar). The prayer and countdown are in its tooltip. A click opens
-/// the panel.
+/// the panel. While Explorer restarts there is no taskbar and Windows refuses every change; those are skipped, and
+/// once the new taskbar is there the icon and tooltip are sent again.
 /// </summary>
 internal sealed class TrayIconView : ILabelView, IDisposable
 {
@@ -21,6 +22,7 @@ internal sealed class TrayIconView : ILabelView, IDisposable
     private int _size;
     private string _text = string.Empty;
     private string _status = string.Empty;
+    private bool _resend;
 
     public TrayIconView(string displayName, Action onClick)
     {
@@ -34,16 +36,20 @@ internal sealed class TrayIconView : ILabelView, IDisposable
         };
         SetIcon(LabelTone.Normal, null);
         _icon.ForceCreate(false);
+        // H.NotifyIcon adds the icon to the new taskbar itself; then send what it shows now.
+        _icon.TrayIcon.MessageWindow.TaskbarCreated += (_, _) => _resend = true;
     }
 
     public void Render(LabelState state)
     {
         ArgumentNullException.ThrowIfNull(state);
-        if (state.Tone != _tone || state.Figure != _figure || (state.Figure is not null && TrayIconSize.Pixels() != _size))
+        var resend = _resend;
+        _resend = false;
+        if (resend || state.Tone != _tone || state.Figure != _figure || (state.Figure is not null && TrayIconSize.Pixels() != _size))
         {
             SetIcon(state.Tone, state.Figure);
         }
-        if (state.Text != _text)
+        if (resend || state.Text != _text)
         {
             _text = state.Text;
             UpdateToolTip();
@@ -62,7 +68,17 @@ internal sealed class TrayIconView : ILabelView, IDisposable
         _image?.Dispose();
     }
 
-    private void UpdateToolTip() => _icon.ToolTipText = $"{_text}\n{_status}";
+    private void UpdateToolTip()
+    {
+        try
+        {
+            _icon.TrayIcon.UpdateToolTip($"{_text}\n{_status}");
+        }
+        catch (InvalidOperationException)
+        {
+            // No taskbar at the moment, such as while Explorer restarts; sent again when it is back.
+        }
+    }
 
     private void SetIcon(LabelTone tone, TrayFigure? figure)
     {
@@ -73,7 +89,14 @@ internal sealed class TrayIconView : ILabelView, IDisposable
         _image = figure is null
             ? TrayLogoIcon.Create(Ink(tone), tone == LabelTone.Gold ? Convert(LabelPalette.Gold) : null)
             : TrayFigureIcon.Create(figure, Ink(tone), _size);
-        _icon.UpdateIcon(_image);
+        try
+        {
+            _icon.UpdateIcon(_image);
+        }
+        catch (InvalidOperationException)
+        {
+            // No taskbar at the moment; sent again when it is back.
+        }
         previous?.Dispose();
     }
 
