@@ -6,6 +6,12 @@ their own headings are `####`. Earlier versions: [`macos/CHANGELOG.md`](macos/CH
 
 ## [Unreleased]
 
+### Mac
+
+#### Fixed
+
+- **Refresh turns smoothly.** The refresh button in the menu turns once around its middle and ends upright, instead of wobbling and turning back.
+
 ### Windows
 
 #### New
@@ -15,6 +21,7 @@ their own headings are `####`. Earlier versions: [`macos/CHANGELOG.md`](macos/CH
 #### Fixed
 
 - **Back after an update.** After installing an update the app starts again by itself, so the prayer times stay next to the clock.
+- **Refresh turns.** The refresh button in the panel turns once around its middle, as on the Mac.
 
 ## [1.5.0] - 2026-11-29
 

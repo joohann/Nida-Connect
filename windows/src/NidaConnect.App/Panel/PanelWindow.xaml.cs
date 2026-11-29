@@ -3,6 +3,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using NidaConnect.App.Common;
 using NidaConnect.App.Interop;
 using NidaConnect.Core.Configuration;
 using NidaConnect.Core.Localization;
@@ -24,6 +25,7 @@ public sealed partial class PanelWindow : Window, IPanelView
     private readonly nint _hwnd;
     private DateTimeOffset _closedAt = DateTimeOffset.MinValue;
     private DateTimeOffset _openedAt = DateTimeOffset.MinValue;
+    private IconSpin? _refreshSpin;
 
     /// <summary>A moment for Windows to hand over the focus before the panel checks it.</summary>
     private static readonly TimeSpan FocusGrace = TimeSpan.FromSeconds(1);
@@ -183,5 +185,10 @@ public sealed partial class PanelWindow : Window, IPanelView
     /// <summary>The refresh button was clicked.</summary>
     public event Action? RefreshRequested;
 
-    private void OnRefresh(object sender, RoutedEventArgs e) => RefreshRequested?.Invoke();
+    private void OnRefresh(object sender, RoutedEventArgs e)
+    {
+        _refreshSpin ??= new IconSpin(RefreshIcon);
+        _refreshSpin.Turn();
+        RefreshRequested?.Invoke();
+    }
 }

@@ -220,22 +220,28 @@ extension PrayerFront {
     }
 }
 
-/// Small borderless icon button with a tooltip; optionally spins while busy.
+/// Small borderless icon button with a tooltip; optionally turns once when it starts being busy.
 struct IconButton: View {
     let symbol: String
     let help: String
     var spinning = false
     let action: () -> Void
+    /// Whole turns made so far: each refresh adds one, so the icon always turns forward and ends upright.
+    @State private var turns = 0.0
 
     var body: some View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.system(size: 13, weight: .medium))
-                .rotationEffect(.degrees(spinning ? 360 : 0))
-                .animation(spinning ? .linear(duration: 0.8).repeatForever(autoreverses: false) : .default,
-                           value: spinning)
+                // Square frame first, so it turns around the middle of the button and not the symbol's own,
+                // off-centre bounds.
                 .frame(width: 24, height: 24)
+                .rotationEffect(.degrees(turns * 360))
+                .animation(.easeInOut(duration: 0.8), value: turns)
                 .contentShape(Rectangle())
+        }
+        .onChange(of: spinning) { busy in
+            if busy { turns += 1 }
         }
         .buttonStyle(.borderless)
         .foregroundStyle(.secondary)
