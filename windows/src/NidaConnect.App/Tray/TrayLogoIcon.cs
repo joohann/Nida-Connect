@@ -1,7 +1,6 @@
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
 
 namespace NidaConnect.App.Tray;
 
@@ -23,17 +22,7 @@ internal static class TrayLogoIcon
     public static Icon Create(Color ink, Color? tile)
     {
         using var bitmap = Draw(ink, tile);
-        var handle = bitmap.GetHicon();
-        try
-        {
-            // Clone so the icon owns its own handle and the one from GetHicon can be released.
-            using var temporary = Icon.FromHandle(handle);
-            return (Icon)temporary.Clone();
-        }
-        finally
-        {
-            DestroyIcon(handle);
-        }
+        return IconConversion.FromBitmap(bitmap);
     }
 
     private static Bitmap Draw(Color ink, Color? tile)
@@ -89,8 +78,4 @@ internal static class TrayLogoIcon
         path.CloseFigure();
         return path;
     }
-
-    [DllImport("user32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool DestroyIcon(nint handle);
 }

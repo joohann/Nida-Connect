@@ -197,6 +197,8 @@
   "settings.source": "أوقات الصلاة",
   "settings.sourceGroup": "المصدر",
   "settings.style": "النمط",
+  "settings.styleHelp": "يعرض Windows أيقونة فقط في شريط المهام، لذا تظهر الدقائق أو الوقت داخلها. مرّر المؤشر فوقها لرؤية الصلاة والعد التنازلي.",
+  "settings.taskbar": "شريط المهام",
   "settings.title": "الإعدادات",
   "settings.tokenHelp": "أنشئ رمزًا في Home Assistant من ملفك الشخصي، الأمان، رموز الوصول طويلة الأمد. يُحفظ مشفرًا لحساب Windows الخاص بك.",
   "settings.tokenKeep": "الإبقاء على الرمز الحالي",
@@ -263,6 +265,7 @@
   "style.icon": "الأيقونة فقط",
   "style.icon.body": "شعار Nida، لا شيء غيره.",
   "style.icon.short": "أيقونة",
+  "style.minutes": "الدقائق",
   "style.named": "مع الاسم",
   "style.named.body": "واسم الصلاة التالية أيضًا.",
   "style.named.short": "الاسم",
@@ -274,5 +277,6 @@
   "style.time.short": "الوقت",
   "times.fetching": "جارٍ جلب المواقيت…",
   "times.unavailable": "تعذّر جلب مواقيت الصلاة الآن. جارٍ إعادة المحاولة…",
+  "tray.hours": "{0}س",
   "update.available": "الإصدار {0} متاح"
 }

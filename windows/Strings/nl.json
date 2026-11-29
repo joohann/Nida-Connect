@@ -197,6 +197,8 @@
   "settings.source": "Gebedstijden",
   "settings.sourceGroup": "Bron",
   "settings.style": "Stijl",
+  "settings.styleHelp": "Windows toont in de taakbalk alleen een icoon, dus de minuten of de tijd staan daarin. Wijs het aan voor het gebed en de aftelling.",
+  "settings.taskbar": "Taakbalk",
   "settings.title": "Instellingen",
   "settings.tokenHelp": "Maak een token in Home Assistant via je profiel, Beveiliging, Langlevende toegangstokens. Het wordt versleuteld bewaard voor je Windows-account.",
   "settings.tokenKeep": "Huidig token behouden",
@@ -263,6 +265,7 @@
   "style.icon": "Alleen icoon",
   "style.icon.body": "Het logo van Nida, verder niets.",
   "style.icon.short": "Icoon",
+  "style.minutes": "Minuten",
   "style.named": "Met naam",
   "style.named.body": "Ook de naam van het volgende gebed.",
   "style.named.short": "Naam",
@@ -274,5 +277,6 @@
   "style.time.short": "Tijd",
   "times.fetching": "Tijden ophalen…",
   "times.unavailable": "De gebedstijden kunnen nu niet worden opgehaald. Opnieuw proberen…",
+  "tray.hours": "{0}u",
   "update.available": "Versie {0} beschikbaar"
 }

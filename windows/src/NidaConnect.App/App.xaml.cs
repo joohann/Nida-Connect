@@ -78,7 +78,8 @@ public partial class App : Application
         var calendar = new LocalCalendar(clock.TimeZone);
         var prayerClock = new PrayerClock(calendar);
         var timeFormatter = new TimeFormatter(calendar, CultureInfo.CurrentCulture);
-        var presenter = new LabelPresenter(prayerClock, timeFormatter, localizer);
+        var presenter = new LabelPresenter(prayerClock, timeFormatter, localizer,
+            new TrayFigureFormatter(timeFormatter, localizer));
         var panelPresenter = new PanelPresenter(prayerClock, timeFormatter, new HijriFormatter(localizer), localizer);
         var signal = new PrayerSignalTracker(prayerClock);
 

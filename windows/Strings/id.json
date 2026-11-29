@@ -197,6 +197,8 @@
   "settings.source": "Waktu salat",
   "settings.sourceGroup": "Sumber",
   "settings.style": "Gaya",
+  "settings.styleHelp": "Windows hanya menampilkan ikon di bilah tugas, jadi menit atau waktunya ada di dalamnya. Arahkan penunjuk ke ikon untuk melihat salat dan hitung mundurnya.",
+  "settings.taskbar": "Bilah tugas",
   "settings.title": "Pengaturan",
   "settings.tokenHelp": "Buat token di Home Assistant melalui profil, Keamanan, Token akses jangka panjang. Token disimpan terenkripsi untuk akun Windows Anda.",
   "settings.tokenKeep": "Pertahankan token saat ini",
@@ -263,6 +265,7 @@
   "style.icon": "Hanya ikon",
   "style.icon.body": "Logo Nida, tidak ada yang lain.",
   "style.icon.short": "Ikon",
+  "style.minutes": "Menit",
   "style.named": "Dengan nama",
   "style.named.body": "Juga nama salat berikutnya.",
   "style.named.short": "Nama",
@@ -274,5 +277,6 @@
   "style.time.short": "Jam",
   "times.fetching": "Mengambil waktu…",
   "times.unavailable": "Jadwal salat tidak dapat diambil saat ini. Mencoba lagi…",
+  "tray.hours": "{0}j",
   "update.available": "Versi {0} tersedia"
 }

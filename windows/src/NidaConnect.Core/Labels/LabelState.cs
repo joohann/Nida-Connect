@@ -5,4 +5,5 @@ namespace NidaConnect.Core.Labels;
 /// <param name="Text">The label text, such as "Asr 47:09"; also the tray tooltip.</param>
 /// <param name="HideColons">Draw the colons transparent for the blink, so the width stays the same.</param>
 /// <param name="Dimmed">Draw the gold label lighter, for its pulse.</param>
-public sealed record LabelState(bool ShowLabel, string Text, LabelTone Tone, bool ShowMoon, bool HideColons, bool Dimmed);
+/// <param name="Figure">What the tray icon shows instead of the mosque, or null for the mosque.</param>
+public sealed record LabelState(bool ShowLabel, string Text, LabelTone Tone, bool ShowMoon, bool HideColons, bool Dimmed, TrayFigure? Figure);

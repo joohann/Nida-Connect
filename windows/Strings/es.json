@@ -197,6 +197,8 @@
   "settings.source": "Horarios de oración",
   "settings.sourceGroup": "Origen",
   "settings.style": "Estilo",
+  "settings.styleHelp": "Windows solo muestra un icono en la barra de tareas, así que los minutos o la hora van dentro. Pasa el puntero por encima para ver la oración y la cuenta atrás.",
+  "settings.taskbar": "Barra de tareas",
   "settings.title": "Ajustes",
   "settings.tokenHelp": "Crea un token en Home Assistant en tu perfil, Seguridad, Tokens de acceso de larga duración. Se guarda cifrado para tu cuenta de Windows.",
   "settings.tokenKeep": "Mantener el token actual",
@@ -263,6 +265,7 @@
   "style.icon": "Solo icono",
   "style.icon.body": "El logo de Nida, nada más.",
   "style.icon.short": "Icono",
+  "style.minutes": "Minutos",
   "style.named": "Con nombre",
   "style.named.body": "También el nombre de la próxima oración.",
   "style.named.short": "Nombre",
@@ -274,5 +277,6 @@
   "style.time.short": "Hora",
   "times.fetching": "Obteniendo los horarios…",
   "times.unavailable": "No se pueden obtener los horarios de oración ahora. Reintentando…",
+  "tray.hours": "{0}h",
   "update.available": "Versión {0} disponible"
 }

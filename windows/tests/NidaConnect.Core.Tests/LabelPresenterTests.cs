@@ -5,7 +5,8 @@ namespace NidaConnect.Core.Tests;
 
 public class LabelPresenterTests
 {
-    private readonly LabelPresenter _presenter = new(T.Clock(), T.Time(), MemoryLanguageSource.English());
+    private readonly LabelPresenter _presenter = new(T.Clock(), T.Time(), MemoryLanguageSource.English(),
+        new TrayFigureFormatter(T.Time(), MemoryLanguageSource.English()));
 
     // 14:21 is Asr; 13:33:51 leaves 47:09. An even second, so the colon shows.
     private static readonly DateTimeOffset Before = T.At(13, 33, 52);
@@ -14,10 +15,10 @@ public class LabelPresenterTests
         _presenter.Present(new LabelInput(day ?? T.Day(), T.PreAdhan(), settings, now ?? Before, signal));
 
     [Theory]
-    [InlineData(LabelStyle.Compact, "47:08")]
+    [InlineData(LabelStyle.Compact, "Asr 47:08")]
     [InlineData(LabelStyle.Named, "Asr 47:08")]
     [InlineData(LabelStyle.Precise, "Asr 47:08")]
-    [InlineData(LabelStyle.Time, "14:21")]
+    [InlineData(LabelStyle.Time, "Asr 14:21")]
     public void Styles(LabelStyle style, string expected)
     {
         var state = Present(new AppSettings { Style = style });
@@ -91,6 +92,29 @@ public class LabelPresenterTests
     public void Windows_starts_with_only_the_moon()
     {
         Assert.Equal(LabelStyle.Icon, new AppSettings().Style);
+    }
+
+    [Theory]
+    [InlineData(LabelStyle.Compact, 13, 33, 52, "48", null)]
+    [InlineData(LabelStyle.Named, 13, 33, 52, "48", null)]
+    [InlineData(LabelStyle.Precise, 14, 20, 22, "38", null)]
+    [InlineData(LabelStyle.Compact, 13, 21, 30, "60", null)]
+    [InlineData(LabelStyle.Compact, 13, 21, 0, "1h", null)]
+    [InlineData(LabelStyle.Compact, 14, 20, 0, "1", null)]
+    [InlineData(LabelStyle.Compact, 10, 13, 55, "2h", null)]
+    [InlineData(LabelStyle.Time, 13, 33, 52, "14", "21")]
+    public void Tray_icon_shows_minutes_hours_seconds_or_the_stacked_time(LabelStyle style, int hour, int minute,
+        int second, string top, string? bottom)
+    {
+        Assert.Equal(new TrayFigure(top, bottom), Present(new AppSettings { Style = style }, T.At(hour, minute, second)).Figure);
+    }
+
+    [Fact]
+    public void Icon_style_gold_label_and_no_times_keep_the_mosque()
+    {
+        Assert.Null(Present(new AppSettings { Style = LabelStyle.Icon }).Figure);
+        Assert.Null(Present(new AppSettings { Style = LabelStyle.Compact }, signal: Prayer.Asr).Figure);
+        Assert.Null(Present(new AppSettings { Style = LabelStyle.Compact }, day: PrayerDay.Empty).Figure);
     }
 
     [Fact]

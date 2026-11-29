@@ -7,14 +7,18 @@ using DrawingColor = System.Drawing.Color;
 namespace NidaConnect.App.Tray;
 
 /// <summary>
-/// Nida's mosque in the notification area, in the label's colours: the taskbar's own colour, orange, red, or gold
-/// at the adhan. A tray icon cannot show text, so the countdown is in its tooltip. A click opens the panel.
+/// Nida's icon in the notification area, in the label's colours: the taskbar's own colour, orange, red, or gold
+/// at the adhan. It shows the mosque, or with the countdown and prayer time styles a short figure such as "47"
+/// (Windows gives apps no room for text in the taskbar). The prayer and countdown are in its tooltip. A click opens
+/// the panel.
 /// </summary>
 internal sealed class TrayIconView : ILabelView, IDisposable
 {
     private readonly TaskbarIcon _icon;
     private System.Drawing.Icon? _image;
     private LabelTone? _tone;
+    private TrayFigure? _figure;
+    private int _size;
     private string _text = string.Empty;
     private string _status = string.Empty;
 
@@ -28,16 +32,16 @@ internal sealed class TrayIconView : ILabelView, IDisposable
             LeftClickCommand = click,
             RightClickCommand = click,
         };
-        SetIcon(LabelTone.Normal);
+        SetIcon(LabelTone.Normal, null);
         _icon.ForceCreate(false);
     }
 
     public void Render(LabelState state)
     {
         ArgumentNullException.ThrowIfNull(state);
-        if (state.Tone != _tone)
+        if (state.Tone != _tone || state.Figure != _figure || (state.Figure is not null && TrayIconSize.Pixels() != _size))
         {
-            SetIcon(state.Tone);
+            SetIcon(state.Tone, state.Figure);
         }
         if (state.Text != _text)
         {
@@ -60,11 +64,15 @@ internal sealed class TrayIconView : ILabelView, IDisposable
 
     private void UpdateToolTip() => _icon.ToolTipText = $"{_text}\n{_status}";
 
-    private void SetIcon(LabelTone tone)
+    private void SetIcon(LabelTone tone, TrayFigure? figure)
     {
         _tone = tone;
+        _figure = figure;
+        _size = TrayIconSize.Pixels();
         var previous = _image;
-        _image = TrayLogoIcon.Create(Ink(tone), tone == LabelTone.Gold ? Convert(LabelPalette.Gold) : null);
+        _image = figure is null
+            ? TrayLogoIcon.Create(Ink(tone), tone == LabelTone.Gold ? Convert(LabelPalette.Gold) : null)
+            : TrayFigureIcon.Create(figure, Ink(tone), _size);
         _icon.UpdateIcon(_image);
         previous?.Dispose();
     }

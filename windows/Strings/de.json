@@ -197,6 +197,8 @@
   "settings.source": "Gebetszeiten",
   "settings.sourceGroup": "Quelle",
   "settings.style": "Stil",
+  "settings.styleHelp": "Windows zeigt in der Taskleiste nur ein Symbol, darum stehen die Minuten oder die Uhrzeit darin. Zeige darauf für das Gebet und den Countdown.",
+  "settings.taskbar": "Taskleiste",
   "settings.title": "Einstellungen",
   "settings.tokenHelp": "Erstelle ein Token in Home Assistant unter Profil, Sicherheit, Langlebige Zugriffstoken. Es wird verschlüsselt für dein Windows-Konto gespeichert.",
   "settings.tokenKeep": "Aktuelles Token behalten",
@@ -263,6 +265,7 @@
   "style.icon": "Nur Symbol",
   "style.icon.body": "Nidas Logo, sonst nichts.",
   "style.icon.short": "Symbol",
+  "style.minutes": "Minuten",
   "style.named": "Mit Namen",
   "style.named.body": "Auch der Name des nächsten Gebets.",
   "style.named.short": "Name",
@@ -274,5 +277,6 @@
   "style.time.short": "Uhrzeit",
   "times.fetching": "Zeiten werden abgerufen…",
   "times.unavailable": "Die Gebetszeiten können gerade nicht abgerufen werden. Neuer Versuch…",
+  "tray.hours": "{0}h",
   "update.available": "Version {0} verfügbar"
 }

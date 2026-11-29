@@ -8,6 +8,10 @@ their own headings are `####`. Earlier versions: [`macos/CHANGELOG.md`](macos/CH
 
 ### Windows
 
+#### New
+
+- **Minutes in the taskbar.** Settings, Taskbar, Style: besides Icon only, the icon next to the clock can show the minutes to the next prayer (hours from one hour on, seconds in the last minute) or the prayer time. Windows gives apps no room for text in the taskbar, so the name styles of the Mac stay in the icon's tooltip.
+
 #### Fixed
 
 - **Back after an update.** After installing an update the app starts again by itself, so the prayer times stay next to the clock.

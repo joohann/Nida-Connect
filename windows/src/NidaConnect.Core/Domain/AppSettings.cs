@@ -9,8 +9,9 @@ public sealed record AppSettings
 
     // Label
     /// <summary>
-    /// Only the moon in the notification area by default: Windows 11 offers apps no room for text in the taskbar
-    /// (the macOS app shows text in the menu bar). The countdown is in the moon's tooltip and in the panel.
+    /// Only the mosque in the notification area by default. Windows 11 offers apps no room for text in the taskbar
+    /// (the macOS app shows text in the menu bar), so the other styles put a short figure in the icon; the full
+    /// countdown is in its tooltip and in the panel.
     /// </summary>
     public LabelStyle Style { get; init; } = LabelStyle.Icon;
 

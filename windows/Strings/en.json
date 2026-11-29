@@ -197,6 +197,8 @@
   "settings.source": "Prayer times",
   "settings.sourceGroup": "Source",
   "settings.style": "Style",
+  "settings.styleHelp": "Windows shows only an icon in the taskbar, so the minutes or the time go in it. Point at it for the prayer and the countdown.",
+  "settings.taskbar": "Taskbar",
   "settings.title": "Settings",
   "settings.tokenHelp": "Create a token in Home Assistant under your profile, Security, Long-lived access tokens. It is stored encrypted for your Windows account.",
   "settings.tokenKeep": "Keep the current token",
@@ -263,6 +265,7 @@
   "style.icon": "Icon only",
   "style.icon.body": "Nida's logo, nothing else.",
   "style.icon.short": "Icon",
+  "style.minutes": "Minutes",
   "style.named": "With name",
   "style.named.body": "Also the name of the next prayer.",
   "style.named.short": "Name",
@@ -274,5 +277,6 @@
   "style.time.short": "Time",
   "times.fetching": "Fetching the times…",
   "times.unavailable": "Prayer times cannot be fetched right now. Trying again…",
+  "tray.hours": "{0}h",
   "update.available": "Version {0} available"
 }

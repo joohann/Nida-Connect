@@ -26,6 +26,13 @@ public sealed partial class SettingsWindow : Window
 {
     private static readonly PlaybackMode[] Modes = [PlaybackMode.Away, PlaybackMode.Always, PlaybackMode.Home, PlaybackMode.Off];
 
+    /// <summary>
+    /// The styles a tray icon can carry: the mosque, the minutes left, or the prayer time stacked. The name styles of
+    /// the macOS app need text in the taskbar, which Windows does not offer; their countdown shows as minutes.
+    /// </summary>
+    private static readonly (LabelStyle Style, string Key)[] Styles =
+        [(LabelStyle.Icon, "style.icon"), (LabelStyle.Compact, "style.minutes"), (LabelStyle.Time, "style.time")];
+
     private readonly IPreferencesStore _preferences;
     private readonly PrayerCoordinator _state;
     private readonly HomeAssistantConnection _homeAssistant;
@@ -63,6 +70,17 @@ public sealed partial class SettingsWindow : Window
 
         var s = preferences.Settings;
         Sections.Children.Add(new TextBlock { Text = l.T("settings.title"), Style = (Style)Application.Current.Resources["TitleTextBlockStyle"] });
+
+        // Taskbar
+        Sections.Children.Add(SettingsCard.Header(l.T("settings.taskbar")));
+        var style = new ComboBox();
+        foreach (var (_, key) in Styles)
+        {
+            style.Items.Add(l.T(key));
+        }
+        style.SelectedIndex = Math.Max(0, Array.FindIndex(Styles, x => x.Style == (s.Style is LabelStyle.Named or LabelStyle.Precise ? LabelStyle.Compact : s.Style)));
+        style.SelectionChanged += (_, _) => Update(x => x with { Style = Styles[style.SelectedIndex].Style });
+        Sections.Children.Add(SettingsCard.Create("\uE771", l.T("settings.style"), l.T("settings.styleHelp"), style));
 
         // Alerts
         Sections.Children.Add(SettingsCard.Header(l.T("settings.alerts")));
