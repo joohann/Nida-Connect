@@ -61,6 +61,8 @@ Type: files; Name: "{userprograms}\{#AppName}.lnk"
 #endif
 [Run]
 Filename: "{app}\{#ExeName}.exe"; Flags: nowait postinstall skipifsilent
+; Updates run the installer silently (WinSparkle passes /SILENT): start the app again afterwards, as it was running.
+Filename: "{app}\{#ExeName}.exe"; Flags: nowait; Check: WizardSilent
 
 [Registry]
 ; "Open at login" is set by the app itself; uninstalling removes it.

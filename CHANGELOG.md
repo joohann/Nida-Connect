@@ -4,6 +4,14 @@ One changelog for both apps. Each version has a section `## [<version>] - <date>
 their own headings are `####`. Earlier versions: [`macos/CHANGELOG.md`](macos/CHANGELOG.md) (up to 1.4.2) and
 [`windows/CHANGELOG.md`](windows/CHANGELOG.md) (0.1.0).
 
+## [Unreleased]
+
+### Windows
+
+#### Fixed
+
+- **Back after an update.** After installing an update the app starts again by itself, so the prayer times stay next to the clock.
+
 ## [1.5.0] - 2026-11-29
 
 ### Mac
