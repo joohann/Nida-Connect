@@ -3,23 +3,25 @@
   <channel>
     <title>Nida Connect</title>
     <item>
-      <title>Nida Connect 1.5.0</title>
-      <pubDate>Sun, 29 Nov 2026 14:27:56 +0000</pubDate>
-      <sparkle:version>1.5.0</sparkle:version>
-      <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
+      <title>Nida Connect 1.6.0</title>
+      <pubDate>Sun, 29 Nov 2026 17:49:49 +0000</pubDate>
+      <sparkle:version>1.6.0</sparkle:version>
+      <sparkle:shortVersionString>1.6.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>10.0.22000.0</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>https://github.com/joohann/Nida-Connect/releases/tag/v1.5.0</sparkle:releaseNotesLink>
+      <sparkle:releaseNotesLink>https://github.com/joohann/Nida-Connect/releases/tag/v1.6.0</sparkle:releaseNotesLink>
       <description><![CDATA[
 ### New
 
-- **Support the developer.** A button at the bottom of the settings. It first tells you that PayPal opens in your browser; only Continue opens the donation page.
+- **The time in the taskbar.** Settings, Taskbar, Style has the Mac's five styles: Icon only, Prayer time, Compact, With name and Precise. The label sits in the taskbar left of the icons, like the clock: the prayer's name over its time or countdown, orange and red at the pre-adhans and gold at the adhan. A click opens the panel. If Windows does not allow the label, the icon shows the minutes or the time instead.
 
-### Changed
+### Fixed
 
-- **One home for Mac and Windows.** Both apps now come from one repository with one version number. Updates keep coming by themselves; your settings and sign-in stay.
+- **Back after an update.** After installing an update the app starts again by itself, so the prayer times stay next to the clock.
+- **Refresh turns.** The refresh button in the panel turns once around its middle, as on the Mac.
+- **Survives an Explorer restart.** The app no longer quits when Explorer restarts while the countdown is ticking; the icon and the label come back with the new taskbar.
 ]]></description>
-      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.5.0/NidaConnect-1.5.0-setup-x64.exe" sparkle:os="windows-x64" type="application/octet-stream" sparkle:installerArguments="/SILENT /SP- /NOICONS" sparkle:edSignature="VdT6z5ssi3TJ1dz0ULcBG6jbZl1HTIHkySdHiPSMvchoXVBPhekxmBLL1fF/z/qOClrzD7wK51pkVkkYTYFwAg==" length="63935858"/>
-      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.5.0/NidaConnect-1.5.0-setup-arm64.exe" sparkle:os="windows-arm64" type="application/octet-stream" sparkle:installerArguments="/SILENT /SP- /NOICONS" sparkle:edSignature="i5z7j5dAQv70vexQXzrtIIQf9BhmzeI+VE4m4PxwZOHc+4B4PvWyUC3RRbIOhKMs5ksBjlsTEJ3ftoVaQ/liCg==" length="60576915"/>
+      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.6.0/NidaConnect-1.6.0-setup-x64.exe" sparkle:os="windows-x64" type="application/octet-stream" sparkle:installerArguments="/SILENT /SP- /NOICONS" sparkle:edSignature="KaNJTfiCm820fQURURIsuOtsuX+VXccNgqgQ7mITNWRZfti99SG+cs/49Au74LYXQfabkHBrhH2ezD2GmFpEDA==" length="63944451"/>
+      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.6.0/NidaConnect-1.6.0-setup-arm64.exe" sparkle:os="windows-arm64" type="application/octet-stream" sparkle:installerArguments="/SILENT /SP- /NOICONS" sparkle:edSignature="Q+bYtBEo1G+6aItWuV3vltDjvCU7cN5ezgPZpqv9oNBwINQo/+wfw8B9QUpyKPTKHUbKg+arbUlY5qZ2xOJPCA==" length="60582491"/>
     </item>
   </channel>
 </rss>
