@@ -4,7 +4,7 @@ One changelog for both apps. Each version has a section `## [<version>] - <date>
 their own headings are `####`. Earlier versions: [`macos/CHANGELOG.md`](macos/CHANGELOG.md) (up to 1.4.2) and
 [`windows/CHANGELOG.md`](windows/CHANGELOG.md) (0.1.0).
 
-## [Unreleased]
+## [1.6.0] - 2026-11-29
 
 ### Mac
 
