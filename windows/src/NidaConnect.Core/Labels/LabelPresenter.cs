@@ -20,14 +20,21 @@ public sealed class LabelPresenter(PrayerClock clock, TimeFormatter time, ILocal
 
         if (input.Signal is { } signal)
         {
-            return new LabelState(true, l.T(signal.LocalizationKey()), LabelTone.Gold, settings.ShowsMoon,
+            var name = l.T(signal.LocalizationKey());
+            return new LabelState(true, name, new LabelLines(name), LabelTone.Gold, settings.ShowsMoon,
                 HideColons: false, Dimmed: !colonVisible, Figure: null);
         }
 
         var next = clock.Upcoming(input.Day, input.PreAdhan, input.Now);
         var tone = settings.ColorPreAdhan ? Tone(next?.Phase ?? CountdownPhase.Normal) : LabelTone.Normal;
-        var text = Text(next, settings, input.Now);
-        return new LabelState(settings.Style != LabelStyle.Icon, text, tone, settings.ShowsMoon,
+        var lines = Lines(next, settings, input.Now);
+        var text = lines.Bottom is null ? lines.Top : $"{lines.Top} {lines.Bottom}";
+        if (settings.Style == LabelStyle.Compact && next is not null)
+        {
+            // The tooltip names the prayer, also when the label leaves the name out.
+            text = $"{l.T(next.Prayer.LocalizationKey())} {lines.Top}";
+        }
+        return new LabelState(settings.Style != LabelStyle.Icon, text, lines, tone, settings.ShowsMoon,
             HideColons: !colonVisible, Dimmed: false, Figure: figures.Figure(next, settings.Style, input.Now));
     }
 
@@ -35,18 +42,20 @@ public sealed class LabelPresenter(PrayerClock clock, TimeFormatter time, ILocal
     public static bool ColonVisible(AppSettings settings, DateTimeOffset now) =>
         !settings.BlinkColon || Math.Floor(now.ToUnixTimeMilliseconds() / 1000.0) % 2 == 0;
 
-    private string Text(UpcomingPrayer? next, AppSettings settings, DateTimeOffset now)
+    private LabelLines Lines(UpcomingPrayer? next, AppSettings settings, DateTimeOffset now)
     {
         if (next is null)
         {
-            return l.T("bar.noData");
+            return new LabelLines(l.T("bar.noData"));
         }
         var value = settings.Style == LabelStyle.Time
             ? time.ShortTime(next.Time)
             : CountdownFormatter.Label(next.Remaining(now), settings.ShowSeconds,
                 secondsAlways: settings.Style == LabelStyle.Precise);
-        // On Windows this text is the tray tooltip, under a figure without a name, so it always names the prayer.
-        return $"{l.T(next.Prayer.LocalizationKey())} {value}";
+        // Compact leaves out the name; the other styles put it over the value, like the clock's time over its date.
+        return settings.Style == LabelStyle.Compact
+            ? new LabelLines(value)
+            : new LabelLines(l.T(next.Prayer.LocalizationKey()), value);
     }
 
     private static LabelTone Tone(CountdownPhase phase) => phase switch

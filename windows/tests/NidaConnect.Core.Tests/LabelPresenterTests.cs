@@ -28,6 +28,23 @@ public class LabelPresenterTests
         Assert.Equal(LabelTone.Normal, state.Tone);
     }
 
+    [Theory]
+    [InlineData(LabelStyle.Compact, "47:08", null)]
+    [InlineData(LabelStyle.Named, "Asr", "47:08")]
+    [InlineData(LabelStyle.Precise, "Asr", "47:08")]
+    [InlineData(LabelStyle.Time, "Asr", "14:21")]
+    public void Taskbar_label_puts_the_name_over_the_value(LabelStyle style, string top, string? bottom)
+    {
+        Assert.Equal(new LabelLines(top, bottom), Present(new AppSettings { Style = style }).Lines);
+    }
+
+    [Fact]
+    public void Gold_label_and_missing_times_take_one_line()
+    {
+        Assert.Equal(new LabelLines("Asr"), Present(new AppSettings { Style = LabelStyle.Named }, T.At(14, 22), Prayer.Asr).Lines);
+        Assert.Equal(new LabelLines("Nida"), Present(new AppSettings { Style = LabelStyle.Named }, day: PrayerDay.Empty).Lines);
+    }
+
     [Fact]
     public void Precise_shows_seconds_over_an_hour()
     {

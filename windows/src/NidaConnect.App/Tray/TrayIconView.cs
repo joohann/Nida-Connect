@@ -8,14 +8,15 @@ namespace NidaConnect.App.Tray;
 
 /// <summary>
 /// Nida's icon in the notification area, in the label's colours: the taskbar's own colour, orange, red, or gold
-/// at the adhan. It shows the mosque, or with the countdown and prayer time styles a short figure such as "47"
-/// (Windows gives apps no room for text in the taskbar). The prayer and countdown are in its tooltip. A click opens
-/// the panel. While Explorer restarts there is no taskbar and Windows refuses every change; those are skipped, and
+/// at the adhan. It shows the mosque; when the label cannot sit in the taskbar, the countdown and prayer time styles
+/// put a short figure such as "47" in it instead. The prayer and countdown are in its tooltip. A click opens the
+/// panel. While Explorer restarts there is no taskbar and Windows refuses every change; those are skipped, and
 /// once the new taskbar is there the icon and tooltip are sent again.
 /// </summary>
 internal sealed class TrayIconView : ILabelView, IDisposable
 {
     private readonly TaskbarIcon _icon;
+    private readonly Func<bool> _labelInTaskbar;
     private System.Drawing.Icon? _image;
     private LabelTone? _tone;
     private TrayFigure? _figure;
@@ -24,8 +25,10 @@ internal sealed class TrayIconView : ILabelView, IDisposable
     private string _status = string.Empty;
     private bool _resend;
 
-    public TrayIconView(string displayName, Action onClick)
+    /// <param name="labelInTaskbar">Whether the label shows in the taskbar; when it cannot, the icon carries the figure.</param>
+    public TrayIconView(string displayName, Action onClick, Func<bool> labelInTaskbar)
     {
+        _labelInTaskbar = labelInTaskbar;
         var click = new ActionCommand(onClick);
         _icon = new TaskbarIcon
         {
@@ -43,11 +46,12 @@ internal sealed class TrayIconView : ILabelView, IDisposable
     public void Render(LabelState state)
     {
         ArgumentNullException.ThrowIfNull(state);
+        var figure = _labelInTaskbar() ? null : state.Figure;
         var resend = _resend;
         _resend = false;
-        if (resend || state.Tone != _tone || state.Figure != _figure || (state.Figure is not null && TrayIconSize.Pixels() != _size))
+        if (resend || state.Tone != _tone || figure != _figure || (figure is not null && TrayIconSize.Pixels() != _size))
         {
-            SetIcon(state.Tone, state.Figure);
+            SetIcon(state.Tone, figure);
         }
         if (resend || state.Text != _text)
         {

@@ -43,6 +43,7 @@ public partial class App : Application
 
     private PanelWindow? _panel;
     private TrayIconView? _tray;
+    private TaskbarLabel? _label;
     private WindowsNotifier? _notifier;
     private WinSparkleUpdater? _updater;
     private WindowsSoundPlayer? _player;
@@ -124,7 +125,9 @@ public partial class App : Application
         var panel = new PanelController(panelPresenter, coordinator, signal, status, sounds, localizer, clock, _panel);
         _panel.StopRequested += () => sounds.Stop(StopReason.StopButton, clock.Now);
         _panel.RefreshRequested += panel.Refresh;
-        _tray = new TrayIconView(config.DisplayName, panel.Toggle);
+        var label = _label = new TaskbarLabel(log);
+        label.Clicked += panel.Toggle;
+        _tray = new TrayIconView(config.DisplayName, panel.Toggle, () => label.IsInTaskbar);
         _trayPromotion = new TrayPromotion(Environment.ProcessPath ?? Path.Combine(root, config.ExecutableName + ".exe"), dispatcher, log);
         _trayPromotion.Start();
         var curtain = new CurtainPresenter(new CurtainController(), coordinator, localizer, timeFormatter, dispatcher, log);
@@ -188,7 +191,7 @@ public partial class App : Application
             PreviewCurtain();
         }
 
-        var renderer = new LabelRenderer(presenter, signal, coordinator, status, [_tray]);
+        var renderer = new LabelRenderer(presenter, signal, coordinator, status, [label, _tray]);
         _ticker = new SecondTicker(clock, DispatcherQueue.GetForCurrentThread(), [coordinator, renderer, panel, notifications, sounds, curtain]);
 
         _ticker.Start();

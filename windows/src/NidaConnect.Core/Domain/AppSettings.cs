@@ -9,9 +9,8 @@ public sealed record AppSettings
 
     // Label
     /// <summary>
-    /// Only the mosque in the notification area by default. Windows 11 offers apps no room for text in the taskbar
-    /// (the macOS app shows text in the menu bar), so the other styles put a short figure in the icon; the full
-    /// countdown is in its tooltip and in the panel.
+    /// Only the mosque in the notification area by default. The other styles show a label in the taskbar, left of the
+    /// notification icons, or a short figure in the icon when Windows does not allow the label.
     /// </summary>
     public LabelStyle Style { get; init; } = LabelStyle.Icon;
 

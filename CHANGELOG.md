@@ -16,13 +16,13 @@ their own headings are `####`. Earlier versions: [`macos/CHANGELOG.md`](macos/CH
 
 #### New
 
-- **Minutes in the taskbar.** Settings, Taskbar, Style: besides Icon only, the icon next to the clock can show the minutes to the next prayer (hours from one hour on, seconds in the last minute) or the prayer time. Windows gives apps no room for text in the taskbar, so the name styles of the Mac stay in the icon's tooltip.
+- **The time in the taskbar.** Settings, Taskbar, Style has the Mac's five styles: Icon only, Prayer time, Compact, With name and Precise. The label sits in the taskbar left of the icons, like the clock: the prayer's name over its time or countdown, orange and red at the pre-adhans and gold at the adhan. A click opens the panel. If Windows does not allow the label, the icon shows the minutes or the time instead.
 
 #### Fixed
 
 - **Back after an update.** After installing an update the app starts again by itself, so the prayer times stay next to the clock.
 - **Refresh turns.** The refresh button in the panel turns once around its middle, as on the Mac.
-- **Survives an Explorer restart.** The app no longer quits when Explorer restarts while the countdown is ticking; the icon comes back with the new taskbar.
+- **Survives an Explorer restart.** The app no longer quits when Explorer restarts while the countdown is ticking; the icon and the label come back with the new taskbar.
 
 ## [1.5.0] - 2026-11-29
 

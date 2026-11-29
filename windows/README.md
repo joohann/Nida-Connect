@@ -24,10 +24,12 @@ Early skeleton (0.1.0). What works today:
 - prayer times without Home Assistant, or until Nida answers: Aladhan's times for the PC's location (Windows location) or a
   fixed place, fetched once per day and kept for offline starts;
 - Nida's mosque in the notification area (the macOS menu bar logo), ticking with the system clock: the taskbar's colour, orange and red
-  at the pre-adhans and a gold tile at the adhan, with the prayer and countdown in its tooltip. Windows 11 offers
-  apps no room for text in the taskbar, so the styles are what fits in the icon: Icon only (the default), Minutes
-  (the minutes to the next prayer, "2h" from one hour on, seconds in the last minute) and Prayer time (the hour
-  over the minutes);
+  at the pre-adhans and a gold tile at the adhan, with the prayer and countdown in its tooltip;
+- the macOS styles as a label in the taskbar, left of the notification icons, in the clock's two-line style:
+  Icon only (the default), Prayer time, Compact, With name and Precise. Windows 11 has no official place for text in
+  the taskbar: the label is a small window of the app placed inside the taskbar (created owned by it, then made its
+  child), set up again when Explorer restarts. When Windows refuses it, the icon shows a short figure instead: the
+  minutes to the next prayer ("2h" from one hour on, seconds in the last minute) or the hour over the minutes;
 - Windows notifications at the first and second pre-adhan and at the adhan, with the app's name and the
   Nida app icon; a click opens the panel. Start the app with `--test-notification` to see a sample;
 - sounds: Nida's pre-adhan jingle and adhan from Home Assistant (`/local/nida/sounds/`), kept locally and
