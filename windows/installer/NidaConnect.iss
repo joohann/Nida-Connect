@@ -1,21 +1,25 @@
-﻿; Installer for one architecture. Every name and number comes from config.json, through the release workflow
-; (.github/workflows/release.yml) or scripts/build-vm.sh:
-;   ISCC /DAppName=... /DAppId=... /DExeName=... /DVersion=... /DArch=x64|arm64 /DSource=<publish dir> NidaConnect.iss
+﻿; Installer for one architecture. Every name and number comes from the shared config.json and windows/config.json,
+; through the release workflow (.github/workflows/release.yml) or scripts/build-vm.sh:
+;   ISCC /DDisplayName=... /DAppName=... /DAppId=... /DExeName=... /DVersion=... /DArch=x64|arm64 /DSource=<publish dir> NidaConnect.iss
+; DisplayName is what people see; AppName is the technical name of the folders and must never change.
 ; Installs for the current user only, so no administrator rights are needed; WinSparkle runs it for updates.
 
 #ifndef AppName
   #error AppName is missing: build through the release workflow or scripts/build-vm.sh
 #endif
+#ifndef DisplayName
+  #error DisplayName is missing: build through the release workflow or scripts/build-vm.sh
+#endif
 
 [Setup]
 AppId={#AppId}
-AppName={#AppName}
+AppName={#DisplayName}
 AppVersion={#Version}
-AppPublisher={#AppName}
+AppPublisher={#DisplayName}
 AppPublisherURL=https://github.com/{#Repository}
 VersionInfoVersion={#Version}
 DefaultDirName={localappdata}\Programs\{#AppName}
-DefaultGroupName={#AppName}
+DefaultGroupName={#DisplayName}
 DisableProgramGroupPage=yes
 DisableDirPage=yes
 PrivilegesRequired=lowest
@@ -26,7 +30,7 @@ OutputBaseFilename={#ExeName}-{#Version}-setup-{#Arch}
 OutputDir={#OutputDir}
 SetupIconFile={#IconFile}
 UninstallDisplayIcon={app}\{#ExeName}.exe
-UninstallDisplayName={#AppName}
+UninstallDisplayName={#DisplayName}
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -47,8 +51,14 @@ Name: "ar"; MessagesFile: "compiler:Languages\Arabic.isl"
 Source: "{#Source}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{userprograms}\{#AppName}"; Filename: "{app}\{#ExeName}.exe"
+Name: "{userprograms}\{#DisplayName}"; Filename: "{app}\{#ExeName}.exe"
 
+#if DisplayName != AppName
+[InstallDelete]
+; Earlier versions named the Start menu shortcut after AppName.
+Type: files; Name: "{userprograms}\{#AppName}.lnk"
+
+#endif
 [Run]
 Filename: "{app}\{#ExeName}.exe"; Flags: nowait postinstall skipifsilent
 

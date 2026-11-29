@@ -106,7 +106,7 @@ struct PrayerFront: View {
                     Text(l.t("prayer.at", l.t(next.prayer.localizationKey), Formatters.time.string(from: next.date)))
                         .font(.headline)
                 } else {
-                    Text(model.config.appName).font(.headline)
+                    Text(model.config.displayName).font(.headline)
                 }
                 if model.isStandalone || model.away != nil {
                     Label(l.t("location.timesFor", model.timesPlaceName ?? l.t("location.here")), systemImage: "location.fill")

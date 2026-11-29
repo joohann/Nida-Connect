@@ -1,19 +1,23 @@
 <Project>
   <!--
-    The product name, executable name and version live only in config.json.
-    They are read here so every project, assembly and window title uses the same values.
+    The product name and version live only in the shared config.json at the root of the repository (both apps),
+    the executable name in the Windows part, windows/config.json. They are read here so every project, assembly and
+    window title uses the same values. The app gets both files: config.json (shared) and platform.json (Windows).
   -->
   <PropertyGroup>
+    <NidaSharedConfigPath>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\config.json'))</NidaSharedConfigPath>
     <NidaConfigPath>$(MSBuildThisFileDirectory)config.json</NidaConfigPath>
+    <NidaSharedConfigJson>$([System.IO.File]::ReadAllText('$(NidaSharedConfigPath)'))</NidaSharedConfigJson>
     <NidaConfigJson>$([System.IO.File]::ReadAllText('$(NidaConfigPath)'))</NidaConfigJson>
-    <NidaAppName>$([System.Text.RegularExpressions.Regex]::Replace('$(NidaConfigJson)', '(?s)^.*?"appName"\s*:\s*"([^"]*)".*$', '$1'))</NidaAppName>
+    <NidaDisplayName>$([System.Text.RegularExpressions.Regex]::Replace('$(NidaSharedConfigJson)', '(?s)^.*?"displayName"\s*:\s*"([^"]*)".*$', '$1'))</NidaDisplayName>
+    <NidaAppName>$([System.Text.RegularExpressions.Regex]::Replace('$(NidaSharedConfigJson)', '(?s)^.*?"appName"\s*:\s*"([^"]*)".*$', '$1'))</NidaAppName>
     <NidaExecutableName>$([System.Text.RegularExpressions.Regex]::Replace('$(NidaConfigJson)', '(?s)^.*?"executableName"\s*:\s*"([^"]*)".*$', '$1'))</NidaExecutableName>
-    <NidaVersion>$([System.Text.RegularExpressions.Regex]::Replace('$(NidaConfigJson)', '(?s)^.*?"version"\s*:\s*"([^"]*)".*$', '$1'))</NidaVersion>
+    <NidaVersion>$([System.Text.RegularExpressions.Regex]::Replace('$(NidaSharedConfigJson)', '(?s)^.*?"version"\s*:\s*"([^"]*)".*$', '$1'))</NidaVersion>
     <NidaStringsDir>$(MSBuildThisFileDirectory)Strings</NidaStringsDir>
   </PropertyGroup>
 
   <PropertyGroup>
-    <Product>$(NidaAppName)</Product>
+    <Product>$(NidaDisplayName)</Product>
     <Version>$(NidaVersion)</Version>
     <Company>$(NidaAppName)</Company>
     <Copyright>MIT License</Copyright>

@@ -4,8 +4,9 @@ A Windows 11 tray app that shows the next Islamic prayer as Nida's mosque next t
 colours of the countdown, with the countdown in its tooltip and panel. Prayer times come from the [Nida](https://nida.majikan.nl) integration in Home Assistant,
 or, without Home Assistant, from the Aladhan API.
 
-This is the Windows sibling of the macOS menu bar app. The product name, version and URLs live only in
-[`config.json`](config.json).
+This is the Windows sibling of the macOS menu bar app (see the [repository README](../README.md)). The product
+name, version, repository and support links live only in the shared [`config.json`](../config.json) at the root;
+the Windows part (executable name, AppId, URLs) in [`windows/config.json`](config.json).
 
 ## Status
 
@@ -66,7 +67,7 @@ no separate Windows App SDK runtime needed.
 
 ## Build and run on Windows
 
-From the repository root, in PowerShell or a terminal:
+From the `windows` folder of the repository, in PowerShell or a terminal:
 
 ```powershell
 dotnet test tests\NidaConnect.Core.Tests
@@ -86,34 +87,15 @@ Quit from the panel.
 
 ## Release
 
-GitHub builds the installers; this Mac signs them for updates, so the update key never leaves the macOS Keychain.
+GitHub builds the installers; the Mac signs them for updates, so the update key never leaves the macOS Keychain.
+Both apps are released together: see Release in the [repository README](../README.md#release).
 
-1. Set the new `version` in `config.json`, give `CHANGELOG.md` a `## [<version>] - <date>` section, commit and
-   push, then push the tag:
-
-   ```sh
-   git tag v<version> && git push origin v<version>
-   ```
-
-   The release workflow (`.github/workflows/release.yml`) tests the logic, publishes the app self-contained for x64
-   and ARM64, builds a per-user installer for each with [Inno Setup](https://jrsoftware.org/isinfo.php) (no
-   administrator rights needed) and puts both in a draft GitHub release.
-
-2. Sign them and write `appcast.xml`, with the EdDSA key from the Keychain (account `update.keyAccount`):
-
-   ```sh
-   scripts/release.sh
-   ```
-
-3. Publish:
-
-   ```sh
-   scripts/publish.sh
-   ```
-
-   It checks that the draft holds exactly the signed installers, publishes the release with the version's notes from
-   `CHANGELOG.md`, checks that the downloads work, and only then commits and pushes `appcast.xml`. The app checks for
-   updates with [WinSparkle](https://winsparkle.org) once a day.
+- The release workflow (`.github/workflows/release.yml` at the root) tests the logic, publishes the app
+  self-contained for x64 and ARM64, builds a per-user installer for each with
+  [Inno Setup](https://jrsoftware.org/isinfo.php) (no administrator rights needed) and puts both in a draft release.
+- `scripts/release.sh` signs them with the EdDSA key from the Keychain (account `update.keyAccount`) and writes
+  `windows/appcast.xml`. The notes are the `### Windows` part of the version's section in the root `CHANGELOG.md`.
+- The app checks for updates with [WinSparkle](https://winsparkle.org) once a day.
 
 Without GitHub, `NIDA_VM="<Parallels VM name>" scripts/build-vm.sh` builds the installers in a Windows VM; sign them
 with `scripts/release.sh --local`.
@@ -132,11 +114,10 @@ dotnet test tests/NidaConnect.Core.Tests
 
 | Path | What |
 | --- | --- |
-| `config.json` | Central config: product name, executable name, version, URLs. Read by MSBuild and the app. |
+| `../config.json` | Shared with the Mac app: display name, technical name, version, repository, support links. The app gets it as `config.json`. |
+| `config.json` | The Windows part: executable name, AppId, URLs, update key. The app gets it as `platform.json`. |
 | `Strings/<lang>.json` | One flat file per language. `en.json` is the source; missing or empty keys fall back to English. |
-| `.github/workflows/release.yml` | Builds both installers for a version tag into a draft GitHub release. |
 | `scripts/release.sh` | Signs the installers on the Mac and writes the appcast. |
-| `scripts/publish.sh` | Publishes the release, then pushes the appcast. |
 | `scripts/build-vm.sh` | Builds the installers in a Parallels Windows VM instead of on GitHub. |
 | `installer/NidaConnect.iss` | The Inno Setup installer for one architecture. |
 | `scripts/i18n.ps1` | Reports missing keys, creates an empty language file, or adds missing keys empty. |
@@ -163,7 +144,8 @@ A unit test also checks that every language has exactly the English keys and pla
 
 ## Renaming
 
-Change `appName` (and `executableName` if needed) in `config.json`. Nothing else holds the name.
+Change `displayName` in the shared `config.json`. Keep `appName`: it names the folders in `%APPDATA%` and
+`%LOCALAPPDATA%`, the installation folder and the registry, so changing it makes installed apps start over.
 
 ## License
 

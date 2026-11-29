@@ -1,7 +1,7 @@
-# Builds the installers for x64 and ARM64 when a version tag (v<version>) is pushed, and puts them in a draft
-# GitHub release. Nothing is published here: scripts/release.sh on the Mac downloads the installers, signs them
-# for updates with the key that stays in the macOS Keychain and writes the appcast; scripts/publish.sh then
-# publishes the release and pushes the appcast.
+# Builds the Windows installers for x64 and ARM64 when a version tag (v<version>) is pushed, and puts them in a draft
+# GitHub release. Nothing is published here. On the Mac, windows/scripts/release.sh downloads the installers, signs
+# them for updates with the key that stays in the macOS Keychain and writes windows/appcast.xml;
+# macos/scripts/package.sh adds the dmg; scripts/publish.sh then publishes the release and pushes both appcasts.
 name: Release
 
 on:
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Version tag to build, such as v0.1.0'
+        description: 'Version tag to build, such as v1.5.0'
         required: true
 
 permissions:
@@ -19,6 +19,9 @@ permissions:
 jobs:
   installers:
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
       GH_TOKEN: ${{ github.token }}
@@ -29,15 +32,16 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          global-json-file: global.json
+          global-json-file: windows/global.json
 
-      - name: Read config.json
+      - name: Read the config
         shell: pwsh
         run: |
+          $shared = Get-Content ../config.json -Raw | ConvertFrom-Json
           $c = Get-Content config.json -Raw | ConvertFrom-Json
-          if ("v$($c.version)" -ne $env:TAG) { throw "Tag $env:TAG does not match version $($c.version) in config.json." }
-          "APP_NAME=$($c.appName)", "APP_ID=$($c.appId)", "EXE=$($c.executableName)", "VERSION=$($c.version)",
-            "REPOSITORY=$($c.repository)" | Add-Content $env:GITHUB_ENV
+          if ("v$($shared.version)" -ne $env:TAG) { throw "Tag $env:TAG does not match version $($shared.version) in config.json." }
+          "DISPLAY_NAME=$($shared.displayName)", "APP_NAME=$($shared.appName)", "APP_ID=$($c.appId)",
+            "EXE=$($c.executableName)", "VERSION=$($shared.version)", "REPOSITORY=$($shared.repository)" | Add-Content $env:GITHUB_ENV
 
       - name: Test
         run: dotnet test tests/NidaConnect.Core.Tests -c Release -nologo
@@ -59,7 +63,7 @@ jobs:
             dotnet publish src/NidaConnect.App -c Release -p:Platform=$platform -r "win-$arch" --self-contained `
               -o "artifacts/publish/$arch" -nologo
             if ($LASTEXITCODE -ne 0) { throw "Publish failed for $arch." }
-            & $env:ISCC /Q "/DAppName=$env:APP_NAME" "/DAppId=$env:APP_ID" "/DExeName=$env:EXE" "/DVersion=$env:VERSION" `
+            & $env:ISCC /Q "/DDisplayName=$env:DISPLAY_NAME" "/DAppName=$env:APP_NAME" "/DAppId=$env:APP_ID" "/DExeName=$env:EXE" "/DVersion=$env:VERSION" `
               "/DArch=$arch" "/DRepository=$env:REPOSITORY" "/DSource=$PWD\artifacts\publish\$arch" `
               "/DOutputDir=$PWD\artifacts\installer" "/DIconFile=$PWD\src\NidaConnect.App\Assets\AppIcon.ico" installer\NidaConnect.iss
             if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed for $arch." }
@@ -76,6 +80,6 @@ jobs:
             if ($draft -ne 'true') { throw "Release $env:TAG is already published; not replacing its files." }
             gh release upload $env:TAG @files --clobber
           } else {
-            gh release create $env:TAG @files --draft --title "$env:APP_NAME $env:VERSION" `
-              --notes "Built by GitHub Actions; signed and published from the Mac with scripts/release.sh and scripts/publish.sh."
+            gh release create $env:TAG @files --draft --title "$env:DISPLAY_NAME $env:VERSION" `
+              --notes "Windows installers built by GitHub Actions. On the Mac: windows/scripts/release.sh signs them, macos/scripts/package.sh adds the dmg, scripts/publish.sh publishes."
           }

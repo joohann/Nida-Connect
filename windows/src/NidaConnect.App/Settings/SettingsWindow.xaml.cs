@@ -195,15 +195,15 @@ public sealed partial class SettingsWindow : Window
         {
             var uninstall = new Button { Content = l.T("action.uninstall") };
             uninstall.Click += (_, _) => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(uninstaller) { UseShellExecute = true });
-            Sections.Children.Add(SettingsCard.Create("\uE74D", l.T("settings.uninstall", config.AppName), l.T("settings.uninstallHelp"), uninstall));
+            Sections.Children.Add(SettingsCard.Create("\uE74D", l.T("settings.uninstall", config.DisplayName), l.T("settings.uninstallHelp"), uninstall));
         }
 
-        var quit = new Button { Content = l.T("action.quit", config.AppName) };
+        var quit = new Button { Content = l.T("action.quit", config.DisplayName) };
         quit.Click += (_, _) => Application.Current.Exit();
-        Sections.Children.Add(SettingsCard.Create("\uE7E8", l.T("action.quit", config.AppName), null, quit));
+        Sections.Children.Add(SettingsCard.Create("\uE7E8", l.T("action.quit", config.DisplayName), null, quit));
         Sections.Children.Add(new TextBlock
         {
-            Text = $"{config.AppName} · {l.T("settings.version", config.Version)}",
+            Text = $"{config.DisplayName} · {l.T("settings.version", config.Version)}",
             Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"],
             Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["TextFillColorSecondaryBrush"],
             Margin = new Thickness(2, 12, 0, 0),

@@ -18,12 +18,12 @@ internal sealed class TrayIconView : ILabelView, IDisposable
     private string _text = string.Empty;
     private string _status = string.Empty;
 
-    public TrayIconView(string appName, Action onClick)
+    public TrayIconView(string displayName, Action onClick)
     {
         var click = new ActionCommand(onClick);
         _icon = new TaskbarIcon
         {
-            ToolTipText = appName,
+            ToolTipText = displayName,
             NoLeftClickDelay = true,
             LeftClickCommand = click,
             RightClickCommand = click,

@@ -44,7 +44,7 @@ struct SetupView: View {
     private var welcome: some View {
         VStack(spacing: 14) {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 96, height: 96)
-            Text(l.t("setup.welcome.title", model.config.appName)).font(.title2.weight(.semibold))
+            Text(l.t("setup.welcome.title", model.config.displayName)).font(.title2.weight(.semibold))
                 .multilineTextAlignment(.center)
             Text(l.t("setup.welcome.body")).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)

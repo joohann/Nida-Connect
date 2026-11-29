@@ -18,7 +18,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="$(NidaStringsDir)\*.json" Link="Strings\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="$(NidaConfigPath)" Link="config.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(NidaSharedConfigPath)" Link="config.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(NidaConfigPath)" Link="platform.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Fixtures\*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

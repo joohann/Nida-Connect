@@ -1,10 +1,7 @@
 {
-  "appName": "Nida Connect",
   "executableName": "NidaConnect",
   "bundleId": "nl.majikan.nidaconnect",
-  "version": "1.4.2",
   "minimumMacOS": "13.0",
-  "repository": "joohann/Nida-Connect-OSX",
   "signing": {
     "identity": "Nida Connect Signing",
     "notaryProfile": ""
@@ -23,7 +20,7 @@
     "soundLibraryUrl": "https://nida.majikan.nl/sounds"
   },
   "update": {
-    "feedUrl": "https://raw.githubusercontent.com/{repository}/main/appcast.xml",
+    "feedUrl": "https://raw.githubusercontent.com/{repository}/main/macos/appcast.xml",
     "downloadUrl": "https://github.com/{repository}/releases/download/v{version}/{executableName}-{version}.dmg",
     "releaseNotesUrl": "https://github.com/{repository}/releases/tag/v{version}",
     "publicKey": "aB/hc6rrivGnSZF1m9BC+hLrBQJqhwRngy8ZKQulcQg=",

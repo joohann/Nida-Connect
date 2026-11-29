@@ -7,7 +7,7 @@
     <RootNamespace>NidaConnect.App</RootNamespace>
     <!-- The executable name comes from config.json, via Directory.Build.props. -->
     <AssemblyName>$(NidaExecutableName)</AssemblyName>
-    <AssemblyTitle>$(NidaAppName)</AssemblyTitle>
+    <AssemblyTitle>$(NidaDisplayName)</AssemblyTitle>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <Platforms>x64;ARM64</Platforms>
@@ -45,7 +45,8 @@
     <ProjectReference Include="..\NidaConnect.Infrastructure\NidaConnect.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="$(NidaConfigPath)" Link="config.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(NidaSharedConfigPath)" Link="config.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(NidaConfigPath)" Link="platform.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="$(NidaStringsDir)\*.json" Link="Strings\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\login-callback.html" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\AppIcon.ico" CopyToOutputDirectory="PreserveNewest" />

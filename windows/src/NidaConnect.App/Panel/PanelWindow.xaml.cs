@@ -33,7 +33,7 @@ public sealed partial class PanelWindow : Window, IPanelView
         ArgumentNullException.ThrowIfNull(config);
         ArgumentNullException.ThrowIfNull(l);
         InitializeComponent();
-        Title = config.AppName;
+        Title = config.DisplayName;
         ToolTipService.SetToolTip(RefreshButton, l.T("action.refresh"));
         ToolTipService.SetToolTip(SettingsButton, l.T("action.settings"));
         StopButton.Content = l.T("action.stop");

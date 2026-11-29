@@ -207,17 +207,17 @@ enum CallbackRequest: Equatable {
 struct CallbackPage {
     let template: String
     let l: Localizing
-    let appName: String
+    let displayName: String
 
-    init(bundle: Bundle = .main, l: Localizing, appName: String) {
+    init(bundle: Bundle = .main, l: Localizing, displayName: String) {
         let url = bundle.url(forResource: "login-callback", withExtension: "html")
         template = url.flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "{{title}}"
         self.l = l
-        self.appName = appName
+        self.displayName = displayName
     }
 
-    func success() -> String { render(l.t("login.done.title"), l.t("login.done.body", appName)) }
-    func failure() -> String { render(l.t("login.failed.title"), l.t("login.failed.body", appName)) }
+    func success() -> String { render(l.t("login.done.title"), l.t("login.done.body", displayName)) }
+    func failure() -> String { render(l.t("login.failed.title"), l.t("login.failed.body", displayName)) }
 
     private func render(_ title: String, _ body: String) -> String {
         template

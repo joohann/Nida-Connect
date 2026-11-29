@@ -1,6 +1,8 @@
 import Foundation
 
-/// Value object for the central config.json, which is bundled into the app.
+/// Value object for the central config: the shared config.json of both apps and macos/config.json, which
+/// scripts/build.sh joins into one config.json in the app. `displayName` is what people see; `appName` is the
+/// technical name (the .app and its folders) and must never change.
 struct AppConfig: Decodable {
     struct HomeAssistant: Decodable {
         let integrationDomain: String
@@ -18,12 +20,19 @@ struct AppConfig: Decodable {
     struct Standalone: Decodable {
         let soundLibraryUrl: URL
     }
+    /// The donate and contact pages, opened in the browser from the settings.
+    struct Support: Decodable {
+        let donateUrl: URL
+        let contactUrl: URL
+    }
     struct Update: Decodable {
         let publicKey: String
     }
+    let displayName: String
     let appName: String
     let bundleId: String
     let version: String
+    let support: Support
     let homeAssistant: HomeAssistant
     let away: Away
     let standalone: Standalone

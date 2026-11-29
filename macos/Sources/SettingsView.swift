@@ -129,7 +129,7 @@ struct SettingsView: View {
                     Text(l.t("settings.version", model.config.version)).font(.caption).foregroundStyle(.tertiary)
                 }
                 Spacer()
-                Button(l.t("action.quit", model.config.appName)) { NSApp.terminate(nil) }.controlSize(.small)
+                Button(l.t("action.quit", model.config.displayName)) { NSApp.terminate(nil) }.controlSize(.small)
             }
             .padding(.top, 10)
         }
@@ -565,7 +565,7 @@ struct ConnectionForm: View {
                 Image(systemName: "network.slash").foregroundStyle(.orange)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(l.t("network.denied.title")).font(.caption.weight(.semibold))
-                    Text(l.t("network.denied.body", model.config.appName)).font(.caption2).foregroundStyle(.secondary)
+                    Text(l.t("network.denied.body", model.config.displayName)).font(.caption2).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

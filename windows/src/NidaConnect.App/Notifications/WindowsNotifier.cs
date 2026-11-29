@@ -12,7 +12,7 @@ namespace NidaConnect.App.Notifications;
 /// gold moon as picture; a click on a notification opens the panel. When Windows turns notifications off for the
 /// app, nothing is shown and the moon and panel still work.
 /// </summary>
-internal sealed class WindowsNotifier(string appName, string iconPath, string stopText, DispatcherQueue dispatcher,
+internal sealed class WindowsNotifier(string displayName, string iconPath, string stopText, DispatcherQueue dispatcher,
     Action onOpen, Action onStop, ILog log)
     : INotifier, IDisposable
 {
@@ -33,7 +33,7 @@ internal sealed class WindowsNotifier(string appName, string iconPath, string st
         };
         try
         {
-            manager.Register(appName, new Uri(iconPath));
+            manager.Register(displayName, new Uri(iconPath));
             _registered = true;
             log.Info($"notifications: registered, {manager.Setting}");
         }

@@ -64,13 +64,13 @@ public partial class App : Application
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         var root = AppContext.BaseDirectory;
-        var config = new JsonConfigLoader(Path.Combine(root, "config.json")).Load();
+        var config = new JsonConfigLoader(Path.Combine(root, "config.json"), Path.Combine(root, "platform.json")).Load();
         var localizer = new FlatFileLocalizer(new JsonLanguageSource(Path.Combine(root, "Strings")), CultureInfo.CurrentUICulture);
         var dataFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), config.AppName);
         var preferences = new JsonPreferencesStore(Path.Combine(dataFolder, "settings.json"));
         var log = new FileLog(Path.Combine(dataFolder, "log.txt"));
         _log = log;
-        log.Info($"started {config.AppName} {config.Version}, language {localizer.Culture.Name}");
+        log.Info($"started {config.DisplayName} {config.Version}, language {localizer.Culture.Name}");
         UnhandledException += (_, e) => log.Info($"crash: {e.Exception}");
         AppDomain.CurrentDomain.UnhandledException += (_, e) => log.Info($"crash: {e.ExceptionObject}");
 
@@ -87,7 +87,7 @@ public partial class App : Application
         var standalone = new StandaloneDayService(aladhan,
             location, preferences, calendar, clock.Now, log);
         var tokenApi = new TokenApi(Http);
-        var page = CallbackPage.Load(Path.Combine(root, "Assets", "login-callback.html"), localizer, config.AppName);
+        var page = CallbackPage.Load(Path.Combine(root, "Assets", "login-callback.html"), localizer, config.DisplayName);
         _homeAssistantClient = new HomeAssistantClient(config.HomeAssistant.IntegrationDomain,
             config.HomeAssistant.ReconnectSeconds, config.HomeAssistant.MaxReconnectSeconds, log);
         var homeAssistant = new HomeAssistantConnection(
@@ -123,7 +123,7 @@ public partial class App : Application
         var panel = new PanelController(panelPresenter, coordinator, signal, status, sounds, localizer, clock, _panel);
         _panel.StopRequested += () => sounds.Stop(StopReason.StopButton, clock.Now);
         _panel.RefreshRequested += panel.Refresh;
-        _tray = new TrayIconView(config.AppName, panel.Toggle);
+        _tray = new TrayIconView(config.DisplayName, panel.Toggle);
         _trayPromotion = new TrayPromotion(Environment.ProcessPath ?? Path.Combine(root, config.ExecutableName + ".exe"), dispatcher, log);
         _trayPromotion.Start();
         var curtain = new CurtainPresenter(new CurtainController(), coordinator, localizer, timeFormatter, dispatcher, log);
@@ -157,7 +157,7 @@ public partial class App : Application
             _settingsWindow.ShowCentered();
         };
 
-        _notifier = new WindowsNotifier(config.AppName, notificationIcon, localizer.T("action.stop"), dispatcher, panel.Toggle,
+        _notifier = new WindowsNotifier(config.DisplayName, notificationIcon, localizer.T("action.stop"), dispatcher, panel.Toggle,
             () => sounds.Stop(StopReason.Notification, clock.Now), log);
         _notifier.Start();
         AppDomain.CurrentDomain.ProcessExit += (_, _) => _notifier?.Dispose();

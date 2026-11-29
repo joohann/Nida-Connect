@@ -1,10 +1,7 @@
 {
-  "appName": "Nida Connect",
   "executableName": "NidaConnect",
   "appId": "nl.majikan.nidaconnect",
-  "version": "0.1.0",
   "minimumWindows": "10.0.22000.0",
-  "repository": "joohann/Nida-Connect-Windows",
   "homeAssistant": {
     "integrationDomain": "nida",
     "reconnectSeconds": 5,
@@ -20,7 +17,7 @@
     "placeSearchUrl": "https://geocoding-api.open-meteo.com/v1/search"
   },
   "update": {
-    "feedUrl": "https://raw.githubusercontent.com/{repository}/main/appcast.xml",
+    "feedUrl": "https://raw.githubusercontent.com/{repository}/main/windows/appcast.xml",
     "downloadUrl": "https://github.com/{repository}/releases/download/v{version}/{executableName}-{version}-setup-{arch}.exe",
     "releaseNotesUrl": "https://github.com/{repository}/releases/tag/v{version}",
     "publicKey": "NdEerpZ5zdigBDLTH4peo+Hx0WuLjZ3XY42JCVzBET4=",

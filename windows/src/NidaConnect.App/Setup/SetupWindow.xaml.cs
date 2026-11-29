@@ -90,7 +90,7 @@ public sealed partial class SetupWindow : Window
         _iconPath = iconPath;
         InitializeComponent();
         WindowIcon.Apply(this);
-        Title = l.T("setup.windowTitle", config.AppName);
+        Title = l.T("setup.windowTitle", config.DisplayName);
         Root.FlowDirection = l.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         BackButton.Content = l.T("setup.back");
         LaterButton.Content = l.T("setup.later");
@@ -147,7 +147,7 @@ public sealed partial class SetupWindow : Window
         {
             case Step.Welcome:
                 Page.Children.Add(new Image { Source = new BitmapImage(new Uri(_iconPath)), Width = 72, Height = 72 });
-                Heading(_l.T("setup.welcome.title", _config.AppName), _l.T("setup.welcome.body"));
+                Heading(_l.T("setup.welcome.title", _config.DisplayName), _l.T("setup.welcome.body"));
                 break;
             case Step.Source:
                 Heading(_l.T("setup.source.title"), _l.T("setup.source.body"));

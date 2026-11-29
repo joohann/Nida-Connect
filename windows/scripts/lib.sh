@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# Shared helpers for the scripts. All values come from config.json.
+# Shared helpers for the scripts. The values come from windows/config.json (the Windows part) and the shared
+# config.json at the root of the repository (name, version, repository).
+source "$(dirname "${BASH_SOURCE[0]}")/../../scripts/lib.sh"
 
-cfg() { plutil -extract "$1" raw -o - config.json; }
+# Prints a value from windows/config.json, or else from the shared config.json.
+cfg() { plutil -extract "$1" raw -o - config.json 2>/dev/null || shared_cfg "$1"; }
 
 # Fills {repository}, {version}, {executableName} and {arch} in a config template.
 expand() {
@@ -12,11 +15,6 @@ expand() {
   s=${s//\{version\}/$version}
   s=${s//\{arch\}/$arch}
   printf '%s' "$s"
-}
-
-# Prints the CHANGELOG.md section for a version ("## [1.2.3] - date" or "## 1.2.3"), without its heading.
-changelog_section() {
-  awk -v v="$1" 'index($0, "## [" v "]") == 1 || $0 == "## " v {on=1; next} /^## / {on=0} on' CHANGELOG.md
 }
 
 # Downloads the pinned Sparkle release once (for its sign_update tool), checks its SHA-256 and prints the folder.

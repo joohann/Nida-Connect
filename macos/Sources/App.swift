@@ -16,7 +16,7 @@ struct MenuBarApp: App {
                 credentials: KeychainCredentialStore(store: KeychainTokenStore(service: config.bundleId)),
                 makeLogin: {
                     LoopbackLogin(preferredPort: config.homeAssistant.loginPort,
-                                  page: CallbackPage(l: localizer, appName: config.appName))
+                                  page: CallbackPage(l: localizer, displayName: config.displayName))
                 },
                 loginItem: MainAppLoginItem(),
                 preferences: UserDefaultsPreferences(),
@@ -55,7 +55,7 @@ struct MenuBarApp: App {
         }
         .menuBarExtraStyle(.window)
 
-        Window(localizer.t("setup.windowTitle", model.config.appName), id: SetupLauncher.windowId) {
+        Window(localizer.t("setup.windowTitle", model.config.displayName), id: SetupLauncher.windowId) {
             SetupWindow(model: model, l: localizer)
         }
         .windowResizability(.contentSize)

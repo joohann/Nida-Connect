@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Builds the .app from config.json (the only place for name, bundle id and version).
+# Builds the .app from the shared config.json (name, version) and macos/config.json (bundle id, Mac settings).
 #   scripts/build.sh            -> build/<appName>.app
 #   scripts/build.sh install    -> also copy to /Applications and launch
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 source scripts/lib.sh
+DISPLAY_NAME=$(cfg displayName)
 APP_NAME=$(cfg appName)
 EXE=$(cfg executableName)
 BUNDLE_ID=$(cfg bundleId)
@@ -17,6 +18,7 @@ LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchSe
 # Derive .env from config.json, so there is one source.
 cat > .env <<ENV
 # Generated from config.json by scripts/build.sh. Do not edit by hand.
+DISPLAY_NAME=$DISPLAY_NAME
 APP_NAME=$APP_NAME
 EXECUTABLE_NAME=$EXE
 BUNDLE_ID=$BUNDLE_ID
@@ -57,7 +59,7 @@ swiftc -swift-version 5 Icon/MenuBarLogo/main.swift -o build/menubar-logo
 build/menubar-logo Icon/AppIcon-source.png build/MenuBarLogo.png build/MenuBarLogo@2x.png
 tiffutil -cathidpicheck build/MenuBarLogo.png build/MenuBarLogo@2x.png -out "$APP/Contents/Resources/MenuBarLogo.tiff" 2>/dev/null
 
-cp config.json "$APP/Contents/Resources/"
+bundle_config "$APP/Contents/Resources/config.json"
 cp -R Resources/*.lproj Resources/*.html "$APP/Contents/Resources/"
 LANGS=$(ls -d Resources/*.lproj | xargs -n1 basename | sed 's/\.lproj//' | sed 's/.*/<string>&<\/string>/' | tr -d '\n')
 
@@ -80,7 +82,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>CFBundleName</key><string>$APP_NAME</string>
-  <key>CFBundleDisplayName</key><string>$APP_NAME</string>
+  <key>CFBundleDisplayName</key><string>$DISPLAY_NAME</string>
   <key>CFBundleExecutable</key><string>$EXE</string>
   <key>CFBundleIdentifier</key><string>$BUNDLE_ID</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>

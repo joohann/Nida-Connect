@@ -34,7 +34,7 @@ internal sealed class WinSparkleUpdater(AppConfig config, string language, Dispa
             log.Info("updates: off, the public key is not valid");
             return;
         }
-        win_sparkle_set_app_details(config.AppName, config.AppName, config.Version);
+        win_sparkle_set_app_details(config.DisplayName, config.DisplayName, config.Version);
         win_sparkle_set_registry_path($@"Software\{config.AppName}\Updates");
         win_sparkle_set_lang(language);
         win_sparkle_set_automatic_check_for_updates(automatic ? 1 : 0);

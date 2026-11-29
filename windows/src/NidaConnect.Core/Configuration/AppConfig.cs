@@ -1,12 +1,18 @@
 namespace NidaConnect.Core.Configuration;
 
-/// <summary>The central config.json. The product name lives only there. Value object.</summary>
+/// <summary>
+/// The central config: the shared config.json of both apps plus the Windows part. The product name lives only there.
+/// <see cref="DisplayName"/> is what people see; <see cref="AppName"/> is the technical name for folders, the
+/// installer and the registry, and must never change. Value object.
+/// </summary>
 public sealed record AppConfig(
+    string DisplayName,
     string AppName,
     string ExecutableName,
     string AppId,
     string Version,
     string Repository,
+    SupportConfig Support,
     HomeAssistantConfig HomeAssistant,
     AwayConfig Away,
     StandaloneConfig Standalone,
@@ -28,3 +34,6 @@ public sealed record AwayConfig(double DistanceKm, Uri AladhanUrl);
 public sealed record StandaloneConfig(Uri SoundLibraryUrl, Uri PlaceSearchUrl);
 
 public sealed record UpdateConfig(string FeedUrl, string DownloadUrl, string ReleaseNotesUrl, string PublicKey, string KeyAccount, int CheckSeconds);
+
+/// <summary>The donate and contact pages, opened in the browser from the settings.</summary>
+public sealed record SupportConfig(Uri DonateUrl, Uri ContactUrl);

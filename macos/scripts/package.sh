@@ -1,15 +1,27 @@
 #!/usr/bin/env bash
-# Builds a shareable DMG: build/<executableName>-<version>.dmg (with a link to /Applications).
-# Notarises only when config.json has a Developer ID and a notaryProfile.
+# Builds a shareable DMG: build/<executableName>-<version>.dmg (with a link to /Applications), writes and signs
+# macos/appcast.xml and uploads the DMG to the draft GitHub release v<version>, which the release workflow creates
+# when the tag is pushed. Publish afterwards with scripts/publish.sh at the root of the repository.
+# Notarises only when macos/config.json has a Developer ID and a notaryProfile.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 source scripts/lib.sh
+DISPLAY_NAME=$(cfg displayName)
 APP_NAME=$(cfg appName)
 EXE=$(cfg executableName)
 VERSION=$(cfg version)
 IDENTITY=$(cfg signing.identity)
 PROFILE=$(cfg signing.notaryProfile)
+REPOSITORY=$(cfg repository)
+TAG="v$VERSION"
+
+# Checked first, so a build is not wasted: the notes and the draft release must be there.
+NOTES=$(platform_notes "$VERSION" Mac)
+[[ -n "$NOTES" ]] || { echo "CHANGELOG.md has no '### Mac' in the section '## [$VERSION]'." >&2; exit 1; }
+DRAFT=$(gh release view "$TAG" --repo "$REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null) \
+  || { echo "No release $TAG yet: push the tag $TAG and wait for the release workflow." >&2; exit 1; }
+[[ $DRAFT == true ]] || { echo "Release $TAG is already published." >&2; exit 1; }
 
 scripts/build.sh
 [[ -n "$(cfg update.publicKey)" ]] || { echo "update.publicKey is missing in config.json; no release without a key." >&2; exit 1; }
@@ -24,13 +36,13 @@ ln -s /Applications "$STAGE/Applications"
 # Background: drawn by Icon/DMGBackground, 1x and 2x in one TIFF. The generator also prints the layout.
 mkdir -p "$STAGE/.background"
 swiftc -O Icon/DMGBackground/main.swift -o build/dmg-background
-eval "$(build/dmg-background "$APP_NAME" build/dmg-background.png build/dmg-background@2x.png)"
+eval "$(build/dmg-background "$DISPLAY_NAME" build/dmg-background.png build/dmg-background@2x.png)"
 tiffutil -cathidpicheck build/dmg-background.png build/dmg-background@2x.png -out "$STAGE/.background/background.tiff" 2>/dev/null
 
 # Read-write image first, so Finder can store the window layout; then compress.
 RW="build/$EXE-rw.dmg"
 rm -f "$DMG" "$RW"
-hdiutil create -quiet -volname "$APP_NAME" -srcfolder "$STAGE" -fs HFS+ -format UDRW -size 60m "$RW"
+hdiutil create -quiet -volname "$DISPLAY_NAME" -srcfolder "$STAGE" -fs HFS+ -format UDRW -size 60m "$RW"
 MOUNT=$(hdiutil attach -readwrite -noverify -noautoopen "$RW" | awk -F'\t' '/\/Volumes\//{print $NF; exit}')
 DISK=$(basename "$MOUNT")
 osascript <<OSA
@@ -75,21 +87,20 @@ echo "Package: $DMG ($(du -h "$DMG" | cut -f1))"
 SPARKLE=$(sparkle_dir)
 ACCOUNT=$(cfg update.keyAccount)
 ENCLOSURE=$("$SPARKLE/bin/sign_update" --account "$ACCOUNT" "$DMG")
-NOTES=$(awk -v v="## $VERSION" '$0 == v {on=1; next} /^## / {on=0} on' CHANGELOG.md)
-[[ -n "$NOTES" ]] || { echo "CHANGELOG.md has no section '## $VERSION'." >&2; exit 1; }
 cat > appcast.xml <<XML
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
-    <title>$APP_NAME</title>
+    <title>$DISPLAY_NAME</title>
     <item>
-      <title>$APP_NAME $VERSION</title>
+      <title>$DISPLAY_NAME $VERSION</title>
       <pubDate>$(LC_ALL=C date -u "+%a, %d %b %Y %H:%M:%S +0000")</pubDate>
       <sparkle:version>$VERSION</sparkle:version>
       <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>$(cfg minimumMacOS)</sparkle:minimumSystemVersion>
       <sparkle:fullReleaseNotesLink>$(expand "$(cfg update.releaseNotesUrl)" "$VERSION")</sparkle:fullReleaseNotesLink>
-      <description sparkle:format="markdown"><![CDATA[$NOTES
+      <description sparkle:format="markdown"><![CDATA[
+$NOTES
 ]]></description>
       <enclosure url="$(expand "$(cfg update.downloadUrl)" "$VERSION")" type="application/octet-stream" $ENCLOSURE/>
     </item>
@@ -97,5 +108,9 @@ cat > appcast.xml <<XML
 </rss>
 XML
 "$SPARKLE/bin/sign_update" --account "$ACCOUNT" appcast.xml
-echo "Appcast: appcast.xml. Publish the GitHub release with the DMG first, then push appcast.xml."
+echo "Appcast: macos/appcast.xml."
+
+echo "Uploading $(basename "$DMG") to the draft release $TAG…"
+gh release upload "$TAG" "$DMG" --repo "$REPOSITORY" --clobber
+echo "Uploaded. Publish with scripts/publish.sh at the root of the repository."
 [[ "$IDENTITY" != "Developer ID"* ]] && echo "Note: not notarised. Recipients must allow the app once."

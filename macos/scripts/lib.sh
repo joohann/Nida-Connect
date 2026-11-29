@@ -1,7 +1,18 @@
 #!/usr/bin/env bash
-# Shared helpers for the scripts. All values come from config.json.
+# Shared helpers for the scripts. The values come from macos/config.json (the Mac part) and the shared config.json
+# at the root of the repository (name, version, repository, support).
+source "$(dirname "${BASH_SOURCE[0]}")/../../scripts/lib.sh"
 
-cfg() { plutil -extract "$1" raw -o - config.json; }
+# Prints a value from macos/config.json, or else from the shared config.json.
+cfg() { plutil -extract "$1" raw -o - config.json 2>/dev/null || shared_cfg "$1"; }
+
+# Writes the config the app reads: the shared config.json and macos/config.json in one file. A key may be in only one.
+bundle_config() {
+  local both
+  both=$(jq -r --slurpfile shared "$NIDA_ROOT/config.json" 'keys[] | select(. as $k | $shared[0] | has($k))' config.json)
+  [[ -z "$both" ]] || { echo "In both config.json and macos/config.json: $both" >&2; return 1; }
+  jq -s '.[0] + .[1]' "$NIDA_ROOT/config.json" config.json > "$1"
+}
 
 # Fills {appName}, {repository} and {version} in a config template.
 expand() {

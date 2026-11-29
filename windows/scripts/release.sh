@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Signs a release for updates and writes appcast.xml, on this Mac, with the EdDSA key that stays in the Keychain.
-# The installers come from the draft GitHub release v<version>, which the release workflow builds when the tag is
-# pushed (.github/workflows/release.yml); with --local, from artifacts/installer (scripts/build-vm.sh).
-# Publish afterwards with scripts/publish.sh.
+# Signs the Windows installers for updates and writes windows/appcast.xml, on this Mac, with the EdDSA key that stays
+# in the Keychain. The installers come from the draft GitHub release v<version>, which the release workflow builds
+# when the tag is pushed (.github/workflows/release.yml at the root); with --local, from artifacts/installer
+# (scripts/build-vm.sh). Build the Mac part with macos/scripts/package.sh, then publish both with scripts/publish.sh
+# at the root of the repository.
 #
 #   scripts/release.sh            installers from the draft release
 #   scripts/release.sh --local    installers built in the VM
@@ -10,7 +11,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/lib.sh
 
-APP_NAME=$(cfg appName)
+DISPLAY_NAME=$(cfg displayName)
 EXE=$(cfg executableName)
 VERSION=$(cfg version)
 REPOSITORY=$(cfg repository)
@@ -34,8 +35,8 @@ done
 # Appcast for WinSparkle: each installer is signed with the EdDSA key in the Keychain.
 SPARKLE=$(sparkle_dir)
 ACCOUNT=$(cfg update.keyAccount)
-NOTES=$(changelog_section "$VERSION")
-[[ -n "$NOTES" ]] || { echo "CHANGELOG.md has no section '## [$VERSION]'." >&2; exit 1; }
+NOTES=$(platform_notes "$VERSION" Windows)
+[[ -n "$NOTES" ]] || { echo "CHANGELOG.md has no '### Windows' in the section '## [$VERSION]'." >&2; exit 1; }
 ENCLOSURES=""
 for ARCH in x64 arm64; do
   FILE="artifacts/installer/$EXE-$VERSION-setup-$ARCH.exe"
@@ -47,9 +48,9 @@ cat > appcast.xml <<XML
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
-    <title>$APP_NAME</title>
+    <title>$DISPLAY_NAME</title>
     <item>
-      <title>$APP_NAME $VERSION</title>
+      <title>$DISPLAY_NAME $VERSION</title>
       <pubDate>$(LC_ALL=C date -u "+%a, %d %b %Y %H:%M:%S +0000")</pubDate>
       <sparkle:version>$VERSION</sparkle:version>
       <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
@@ -61,4 +62,4 @@ $ENCLOSURES    </item>
   </channel>
 </rss>
 XML
-echo "Appcast: appcast.xml. Check it, then publish with scripts/publish.sh."
+echo "Appcast: windows/appcast.xml. Check it, then publish with scripts/publish.sh at the root of the repository."

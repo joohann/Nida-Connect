@@ -1,7 +1,7 @@
 # Nida Connect
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/joohann/Nida-Connect-OSX?label=release" alt="Latest release"></a>
+  <a href="https://github.com/joohann/Nida-Connect/releases/latest"><img src="https://img.shields.io/github/v/release/joohann/Nida-Connect?label=release" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/macOS-13%2B-blue" alt="macOS 13 or later">
   <img src="https://img.shields.io/badge/Apple%20silicon%20%26%20Intel-universal-blue" alt="Apple silicon and Intel">
   <img src="https://img.shields.io/badge/languages-10-green" alt="10 languages">
@@ -36,6 +36,12 @@ A tiny macOS menu bar app that shows the **upcoming prayer** with a live countdo
 At first launch a short setup opens. Choose Home Assistant or standalone. With Home Assistant, the app finds Home Assistant on your network by itself; otherwise enter the address (for example `http://homeassistant.local`). Then sign in with Home Assistant's own login page, or use a long-lived access token. Credentials are stored in the Keychain. Use https outside your home network.
 
 The app reads Nida's sensors through the entity registry, so renamed entities keep working, and reads the pre-adhan minutes from Nida's settings.
+
+## Building
+
+`scripts/build.sh` builds `build/<appName>.app` from the shared [`config.json`](../config.json) (display name,
+version, repository, support links) and [`macos/config.json`](config.json) (bundle id, signing, Mac settings);
+`scripts/build.sh install` also installs and opens it. Releases: see the [repository README](../README.md#release).
 
 ## License
 
