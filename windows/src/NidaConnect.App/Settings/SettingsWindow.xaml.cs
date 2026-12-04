@@ -64,6 +64,7 @@ public sealed partial class SettingsWindow : Window
         _l = l;
         InitializeComponent();
         WindowIcon.Apply(this);
+        SystemTitleBar.Apply(this);
         Title = l.T("settings.title");
         Sections.FlowDirection = l.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         SystemBackdrop = new Microsoft.UI.Xaml.Media.MicaBackdrop();

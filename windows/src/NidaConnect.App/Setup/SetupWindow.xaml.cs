@@ -90,6 +90,7 @@ public sealed partial class SetupWindow : Window
         _iconPath = iconPath;
         InitializeComponent();
         WindowIcon.Apply(this);
+        SystemTitleBar.Apply(this);
         Title = l.T("setup.windowTitle", config.DisplayName);
         Root.FlowDirection = l.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         BackButton.Content = l.T("setup.back");
