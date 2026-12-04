@@ -8,17 +8,17 @@
       <sparkle:version>1.6.0</sparkle:version>
       <sparkle:shortVersionString>1.6.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>10.0.22000.0</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>https://github.com/joohann/Nida-Connect/releases/tag/v1.6.0</sparkle:releaseNotesLink>
-      <description><![CDATA[
-### New
-
-- **The time in the taskbar.** Settings, Taskbar, Style has the Mac's five styles: Icon only, Prayer time, Compact, With name and Precise. The label sits in the taskbar left of the icons, like the clock: the prayer's name over its time or countdown, orange and red at the pre-adhans and gold at the adhan. A click opens the panel. If Windows does not allow the label, the icon shows the minutes or the time instead.
-
-### Fixed
-
-- **Back after an update.** After installing an update the app starts again by itself, so the prayer times stay next to the clock.
-- **Refresh turns.** The refresh button in the panel turns once around its middle, as on the Mac.
-- **Survives an Explorer restart.** The app no longer quits when Explorer restarts while the countdown is ticking; the icon and the label come back with the new taskbar.
+      <description><![CDATA[<html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><style>:root{color-scheme:light}body{background:#fff;font-family:"Segoe UI Variable Text","Segoe UI",sans-serif;font-size:13px;line-height:1.45;color:#1a1a1a;margin:10px 12px}h3{font-size:14px;font-weight:600;margin:12px 0 4px}h3:first-child{margin-top:0}ul{margin:0;padding-left:18px}li{margin:4px 0}</style></head><body><h3>New</h3>
+<ul>
+<li><b>The time in the taskbar.</b> Settings, Taskbar, Style has the Mac's five styles: Icon only, Prayer time, Compact, With name and Precise. The label sits in the taskbar left of the icons, like the clock: the prayer's name over its time or countdown, orange and red at the pre-adhans and gold at the adhan. A click opens the panel. If Windows does not allow the label, the icon shows the minutes or the time instead.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><b>Back after an update.</b> After installing an update the app starts again by itself, so the prayer times stay next to the clock.</li>
+<li><b>Refresh turns.</b> The refresh button in the panel turns once around its middle, as on the Mac.</li>
+<li><b>Survives an Explorer restart.</b> The app no longer quits when Explorer restarts while the countdown is ticking; the icon and the label come back with the new taskbar.</li>
+</ul>
+</body></html>
 ]]></description>
       <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.6.0/NidaConnect-1.6.0-setup-x64.exe" sparkle:os="windows-x64" type="application/octet-stream" sparkle:installerArguments="/SILENT /SP- /NOICONS" sparkle:edSignature="KaNJTfiCm820fQURURIsuOtsuX+VXccNgqgQ7mITNWRZfti99SG+cs/49Au74LYXQfabkHBrhH2ezD2GmFpEDA==" length="63944451"/>
       <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.6.0/NidaConnect-1.6.0-setup-arm64.exe" sparkle:os="windows-arm64" type="application/octet-stream" sparkle:installerArguments="/SILENT /SP- /NOICONS" sparkle:edSignature="Q+bYtBEo1G+6aItWuV3vltDjvCU7cN5ezgPZpqv9oNBwINQo/+wfw8B9QUpyKPTKHUbKg+arbUlY5qZ2xOJPCA==" length="60582491"/>

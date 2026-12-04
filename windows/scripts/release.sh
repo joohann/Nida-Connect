@@ -37,6 +37,9 @@ SPARKLE=$(sparkle_dir)
 ACCOUNT=$(cfg update.keyAccount)
 NOTES=$(platform_notes "$VERSION" Windows)
 [[ -n "$NOTES" ]] || { echo "CHANGELOG.md has no '### Windows' in the section '## [$VERSION]'." >&2; exit 1; }
+# WinSparkle shows the description as a web page in the update window: only this version's notes, as simple HTML
+# in the Windows font (a link to the release would show the whole GitHub page).
+NOTES_HTML=$(notes_html <<<"$NOTES")
 ENCLOSURES=""
 for ARCH in x64 arm64; do
   FILE="artifacts/installer/$EXE-$VERSION-setup-$ARCH.exe"
@@ -55,8 +58,7 @@ cat > appcast.xml <<XML
       <sparkle:version>$VERSION</sparkle:version>
       <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>$(cfg minimumWindows)</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>$(expand "$(cfg update.releaseNotesUrl)" "$VERSION")</sparkle:releaseNotesLink>
-      <description><![CDATA[$NOTES
+      <description><![CDATA[$NOTES_HTML
 ]]></description>
 $ENCLOSURES    </item>
   </channel>

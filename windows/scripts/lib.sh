@@ -51,3 +51,17 @@ vm_run() {
   while [[ ! -f "$local_dir/done.txt" && $t -lt 6000 ]]; do sleep 0.2; t=$((t + 1)); done
   cat "$local_dir/out.txt" 2>/dev/null
 }
+
+# Turns the changelog notes of one app (### headings, "- **Title.** text" items) into a small HTML page in the
+# Windows font, for the update window. Text is escaped; **bold** becomes <b>.
+notes_html() {
+  printf '%s' '<html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><style>:root{color-scheme:light}body{background:#fff;font-family:"Segoe UI Variable Text","Segoe UI",sans-serif;font-size:13px;line-height:1.45;color:#1a1a1a;margin:10px 12px}h3{font-size:14px;font-weight:600;margin:12px 0 4px}h3:first-child{margin-top:0}ul{margin:0;padding-left:18px}li{margin:4px 0}</style></head><body>'
+  sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' | awk '
+    function bold(t) { while (match(t, /\*\*[^*]+\*\*/)) t = substr(t, 1, RSTART - 1) "<b>" substr(t, RSTART + 2, RLENGTH - 4) "</b>" substr(t, RSTART + RLENGTH); return t }
+    /^### / { if (list) { print "</ul>"; list = 0 } print "<h3>" substr($0, 5) "</h3>"; next }
+    /^- / { if (!list) { print "<ul>"; list = 1 } print "<li>" bold(substr($0, 3)) "</li>"; next }
+    /^[[:space:]]*$/ { next }
+    { if (list) { print "</ul>"; list = 0 } print "<p>" bold($0) "</p>" }
+    END { if (list) print "</ul>" }'
+  printf '%s\n' '</body></html>'
+}

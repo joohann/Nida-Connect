@@ -46,6 +46,8 @@ public partial class App : Application
     private TaskbarLabel? _label;
     private WindowsNotifier? _notifier;
     private WinSparkleUpdater? _updater;
+    // Kept for the app's lifetime: it holds the hook that gives WinSparkle's window the Nida icon.
+    private UpdateWindowIcon? _updateIcon;
     private WindowsSoundPlayer? _player;
     private TrayPromotion? _trayPromotion;
     private DispatcherQueueTimer? _testTimer;
@@ -136,6 +138,8 @@ public partial class App : Application
         _updater = new WinSparkleUpdater(config, localizer.Culture.Name, dispatcher, log);
         _updater.Start(preferences.Settings.CheckForUpdates);
         AppDomain.CurrentDomain.ProcessExit += (_, _) => _updater?.Dispose();
+        _updateIcon = new UpdateWindowIcon(WindowIcon.IconFile, log);
+        AppDomain.CurrentDomain.ProcessExit += (_, _) => _updateIcon?.Dispose();
         var updater = _updater;
         var startup = new StartupRegistration(config.AppName, Environment.ProcessPath ?? Path.Combine(root, config.ExecutableName + ".exe"));
         void ShowSetup()
