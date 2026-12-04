@@ -4,6 +4,22 @@ One changelog for both apps. Each version has a section `## [<version>] - <date>
 their own headings are `####`. Earlier versions: [`macos/CHANGELOG.md`](macos/CHANGELOG.md) (up to 1.4.2) and
 [`windows/CHANGELOG.md`](windows/CHANGELOG.md) (0.1.0).
 
+## [1.7.0] - 2026-12-05
+
+### Mac
+
+#### Changed
+
+- **No changes on the Mac.** This version only brings changes to the Windows app; both apps keep the same version number.
+
+### Windows
+
+#### New
+
+- **Own update window.** Updates now show in a window in the app's own style, in light and dark mode and in your language: the new version with its notes, then the download with a progress bar. Skip a version, install it later, or install and restart at once.
+- **Safer updates.** Besides the installer, the update list itself is now signed and checked, and the app picks the installer that fits your PC (Intel/AMD or ARM).
+- **Check now shows the result.** In Settings, Check now says when you already have the newest version, or when checking did not work.
+
 ## [1.6.2] - 2026-12-04
 
 ### Mac
