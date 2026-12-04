@@ -277,5 +277,22 @@
   "times.fetching": "Fetching the times…",
   "times.unavailable": "Prayer times cannot be fetched right now. Trying again…",
   "tray.hours": "{0}h",
-  "update.available": "Version {0} available"
+  "update.available": "Version {0} available",
+  "update.checkFailed": "Couldn't check for updates. Try again later.",
+  "update.checking": "Checking for updates…",
+  "update.detail": "You have {0}. The download is {1} MB.",
+  "update.detailNoSize": "You have {0}.",
+  "update.downloading": "Downloading {0}",
+  "update.heading": "{0} {1} is available",
+  "update.install": "Install and restart",
+  "update.installing": "Installing {0}",
+  "update.installingDetail": "{0} closes, installs the update and opens again.",
+  "update.later": "Later",
+  "update.problem.download": "The download didn't finish. Check the connection and try again.",
+  "update.problem.install": "The installer couldn't start. Try again later.",
+  "update.problem.signature": "The download couldn't be verified, so it wasn't installed.",
+  "update.progress": "{0} of {1} MB",
+  "update.skip": "Skip this version",
+  "update.upToDate": "{0} {1} is the newest version.",
+  "update.windowTitle": "{0} update"
 }

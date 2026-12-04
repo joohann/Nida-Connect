@@ -277,5 +277,22 @@
   "times.fetching": "Récupération des horaires…",
   "times.unavailable": "Impossible de récupérer les horaires de prière pour le moment. Nouvel essai…",
   "tray.hours": "{0}h",
-  "update.available": "Version {0} disponible"
+  "update.available": "Version {0} disponible",
+  "update.checkFailed": "Impossible de rechercher les mises à jour. Réessayez plus tard.",
+  "update.checking": "Recherche de mises à jour…",
+  "update.detail": "Vous avez la version {0}. Le téléchargement fait {1} Mo.",
+  "update.detailNoSize": "Vous avez la version {0}.",
+  "update.downloading": "Téléchargement de {0}",
+  "update.heading": "{0} {1} est disponible",
+  "update.install": "Installer et redémarrer",
+  "update.installing": "Installation de {0}",
+  "update.installingDetail": "{0} se ferme, installe la mise à jour et se rouvre.",
+  "update.later": "Plus tard",
+  "update.problem.download": "Le téléchargement n'a pas abouti. Vérifiez la connexion et réessayez.",
+  "update.problem.install": "Le programme d'installation n'a pas pu démarrer. Réessayez plus tard.",
+  "update.problem.signature": "Le téléchargement n'a pas pu être vérifié, il n'a donc pas été installé.",
+  "update.progress": "{0} sur {1} Mo",
+  "update.skip": "Ignorer cette version",
+  "update.upToDate": "{0} {1} est la version la plus récente.",
+  "update.windowTitle": "Mise à jour de {0}"
 }

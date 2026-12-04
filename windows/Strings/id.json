@@ -277,5 +277,22 @@
   "times.fetching": "Mengambil waktu…",
   "times.unavailable": "Jadwal salat tidak dapat diambil saat ini. Mencoba lagi…",
   "tray.hours": "{0}j",
-  "update.available": "Versi {0} tersedia"
+  "update.available": "Versi {0} tersedia",
+  "update.checkFailed": "Tidak dapat mencari pembaruan. Coba lagi nanti.",
+  "update.checking": "Mencari pembaruan…",
+  "update.detail": "Versi Anda {0}. Ukuran unduhan {1} MB.",
+  "update.detailNoSize": "Versi Anda {0}.",
+  "update.downloading": "Mengunduh {0}",
+  "update.heading": "{0} {1} sudah tersedia",
+  "update.install": "Pasang dan mulai ulang",
+  "update.installing": "Memasang {0}",
+  "update.installingDetail": "{0} ditutup, memasang pembaruan, lalu terbuka lagi.",
+  "update.later": "Nanti",
+  "update.problem.download": "Unduhan tidak selesai. Periksa koneksi lalu coba lagi.",
+  "update.problem.install": "Pemasang tidak dapat dimulai. Coba lagi nanti.",
+  "update.problem.signature": "Unduhan tidak dapat diverifikasi, jadi tidak dipasang.",
+  "update.progress": "{0} dari {1} MB",
+  "update.skip": "Lewati versi ini",
+  "update.upToDate": "{0} {1} adalah versi terbaru.",
+  "update.windowTitle": "Pembaruan {0}"
 }

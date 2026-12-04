@@ -14,6 +14,7 @@ using NidaConnect.Core.Sounds;
 using NidaConnect.Core.Standalone;
 using NidaConnect.Core.State;
 using NidaConnect.Core.Time;
+using NidaConnect.Core.Updates;
 using Windows.Graphics;
 
 namespace NidaConnect.App.Settings;
@@ -54,7 +55,7 @@ public sealed partial class SettingsWindow : Window
     internal SettingsWindow(AppConfig config, ILocalizer l, IPreferencesStore preferences, PrayerCoordinator state,
         HomeAssistantConnection homeAssistant, StatusText status, SoundService sounds, StandaloneSoundLibrary library, IPlaceSearch placeSearch, ILog log, PrayerSignalTracker signal,
         IClock clock, StartupRegistration startup, Action openHomeAssistant, Action previewCurtain, Action runSetup,
-        Action<bool> automaticUpdates, Action checkForUpdates)
+        Action<bool> automaticUpdates, Func<Task<UpdateCheckResult>> checkForUpdates)
     {
         ArgumentNullException.ThrowIfNull(config);
         ArgumentNullException.ThrowIfNull(l);
@@ -197,13 +198,26 @@ public sealed partial class SettingsWindow : Window
         Sections.Children.Add(SettingsCard.Create("", l.T("settings.launchAtLogin"), null,
             SettingsCard.Switch(startup.IsEnabled, startup.Set)));
         var checkNow = new Button { Content = l.T("action.checkNow"), IsEnabled = config.UpdatesEnabled };
-        checkNow.Click += (_, _) => checkForUpdates();
         var updateControls = SettingsCard.Row(checkNow, SettingsCard.Switch(s.CheckForUpdates, on =>
         {
             Update(x => x with { CheckForUpdates = on });
             automaticUpdates(on);
         }));
-        Sections.Children.Add(SettingsCard.Create("\uE895", l.T("settings.checkForUpdates"), null, updateControls));
+        Sections.Children.Add(SettingsCard.Create("\uE895", l.T("settings.checkForUpdates"), null, updateControls, out var updateResult));
+        // The outcome of "Check now" stays under the title; a new version opens the update window instead.
+        checkNow.Click += async (_, _) =>
+        {
+            checkNow.IsEnabled = false;
+            ShowLine(updateResult, l.T("update.checking"));
+            var result = await checkForUpdates();
+            ShowLine(updateResult, result switch
+            {
+                UpdateCheckResult.UpToDate => l.T("update.upToDate", config.DisplayName, config.Version),
+                UpdateCheckResult.Failed => l.T("update.checkFailed"),
+                _ => null,
+            });
+            checkNow.IsEnabled = true;
+        };
         var setup = new Button { Content = l.T("action.open") };
         setup.Click += (_, _) => runSetup();
         Sections.Children.Add(SettingsCard.Create("\uE82F", l.T("settings.runSetup"), null, setup));
@@ -236,6 +250,12 @@ public sealed partial class SettingsWindow : Window
         var work = DisplayArea.Primary.WorkArea;
         var size = AppWindow.Size;
         AppWindow.Move(new PointInt32(work.X + (work.Width - size.Width) / 2, work.Y + (work.Height - size.Height) / 2));
+    }
+
+    private static void ShowLine(TextBlock line, string? text)
+    {
+        line.Text = text ?? string.Empty;
+        line.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void Update(Func<AppSettings, AppSettings> change) => _preferences.Settings = change(_preferences.Settings);

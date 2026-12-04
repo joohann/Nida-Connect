@@ -277,5 +277,22 @@
   "times.fetching": "Zeiten werden abgerufen…",
   "times.unavailable": "Die Gebetszeiten können gerade nicht abgerufen werden. Neuer Versuch…",
   "tray.hours": "{0}h",
-  "update.available": "Version {0} verfügbar"
+  "update.available": "Version {0} verfügbar",
+  "update.checkFailed": "Die Suche nach Updates ist fehlgeschlagen. Versuche es später erneut.",
+  "update.checking": "Suche nach Updates…",
+  "update.detail": "Du hast {0}. Der Download ist {1} MB groß.",
+  "update.detailNoSize": "Du hast {0}.",
+  "update.downloading": "{0} wird geladen",
+  "update.heading": "{0} {1} ist verfügbar",
+  "update.install": "Installieren und neu starten",
+  "update.installing": "{0} wird installiert",
+  "update.installingDetail": "{0} wird beendet, installiert das Update und startet neu.",
+  "update.later": "Später",
+  "update.problem.download": "Der Download wurde nicht abgeschlossen. Prüfe die Verbindung und versuche es erneut.",
+  "update.problem.install": "Das Installationsprogramm konnte nicht starten. Versuche es später erneut.",
+  "update.problem.signature": "Der Download konnte nicht überprüft werden und wurde daher nicht installiert.",
+  "update.progress": "{0} von {1} MB",
+  "update.skip": "Diese Version überspringen",
+  "update.upToDate": "{0} {1} ist die neueste Version.",
+  "update.windowTitle": "{0}-Update"
 }

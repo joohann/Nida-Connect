@@ -65,3 +65,24 @@ notes_html() {
     END { if (list) print "</ul>" }'
   printf '%s\n' '</body></html>'
 }
+
+# Signs windows/appcast.xml into windows/appcast.xml.signature, the detached EdDSA signature the app checks before it
+# trusts the feed. sign_update would embed a signature in a file ending in .xml, so it signs a byte-for-byte copy.
+sign_appcast() {
+  local copy
+  copy=$(mktemp)
+  cp appcast.xml "$copy"
+  "$(sparkle_dir)/bin/sign_update" --account "$(cfg update.keyAccount)" -p "$copy" > appcast.xml.signature
+  rm -f "$copy"
+  [[ -s appcast.xml.signature ]] || { echo "Signing appcast.xml failed." >&2; exit 1; }
+}
+
+# Checks that windows/appcast.xml.signature belongs to windows/appcast.xml as it is now.
+verify_appcast() {
+  local copy ok=0
+  copy=$(mktemp)
+  cp appcast.xml "$copy"
+  "$(sparkle_dir)/bin/sign_update" --account "$(cfg update.keyAccount)" --verify "$copy" "$(cat appcast.xml.signature)" >/dev/null 2>&1 || ok=1
+  rm -f "$copy"
+  return $ok
+}

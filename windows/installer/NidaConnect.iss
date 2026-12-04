@@ -2,7 +2,7 @@
 ; through the release workflow (.github/workflows/release.yml) or scripts/build-vm.sh:
 ;   ISCC /DDisplayName=... /DAppName=... /DAppId=... /DExeName=... /DVersion=... /DArch=x64|arm64 /DSource=<publish dir> NidaConnect.iss
 ; DisplayName is what people see; AppName is the technical name of the folders and must never change.
-; Installs for the current user only, so no administrator rights are needed; WinSparkle runs it for updates.
+; Installs for the current user only, so no administrator rights are needed; the app runs it for updates.
 
 #ifndef AppName
   #error AppName is missing: build through the release workflow or scripts/build-vm.sh
@@ -61,7 +61,7 @@ Type: files; Name: "{userprograms}\{#AppName}.lnk"
 #endif
 [Run]
 Filename: "{app}\{#ExeName}.exe"; Flags: nowait postinstall skipifsilent
-; Updates run the installer silently (WinSparkle passes /SILENT): start the app again afterwards, as it was running.
+; Updates run the installer silently (/SILENT, from the appcast's installerArguments): start the app again afterwards, as it was running.
 Filename: "{app}\{#ExeName}.exe"; Flags: nowait; Check: WizardSilent
 
 [Registry]

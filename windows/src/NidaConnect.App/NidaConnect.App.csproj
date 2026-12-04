@@ -13,7 +13,7 @@
     <Platforms>x64;ARM64</Platforms>
     <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
     <UseWinUI>true</UseWinUI>
-    <!-- Unpackaged: a plain folder with an .exe, updated later by WinSparkle. -->
+    <!-- Unpackaged: a plain folder with an .exe, updated later through NetSparkle (Updates/AppUpdater.cs). -->
     <WindowsPackageType>None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <!-- Needed unpackaged too: without it "dotnet publish" leaves out the compiled XAML (.xbf) and resources.pri,
@@ -37,7 +37,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" />
     <PackageReference Include="H.NotifyIcon.WinUI" />
-    <PackageReference Include="WinSparkle" />
+    <PackageReference Include="NetSparkleUpdater.SparkleUpdater" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" />
   </ItemGroup>
   <ItemGroup>

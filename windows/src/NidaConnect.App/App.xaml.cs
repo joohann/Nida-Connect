@@ -45,9 +45,9 @@ public partial class App : Application
     private TrayIconView? _tray;
     private TaskbarLabel? _label;
     private WindowsNotifier? _notifier;
-    private WinSparkleUpdater? _updater;
-    // Kept for the app's lifetime: it holds the hook that gives WinSparkle's window the Nida icon.
-    private UpdateWindowIcon? _updateIcon;
+    private AppUpdater? _updater;
+    // Kept for the app's lifetime: it opens the update window when the updater finds a version.
+    private UpdateFlow? _updateFlow;
     private WindowsSoundPlayer? _player;
     private TrayPromotion? _trayPromotion;
     private DispatcherQueueTimer? _testTimer;
@@ -135,11 +135,10 @@ public partial class App : Application
         var curtain = new CurtainPresenter(new CurtainController(), coordinator, localizer, timeFormatter, dispatcher, log);
         void PreviewCurtain() => curtain.Preview(prayerClock.Upcoming(coordinator.Day, coordinator.PreAdhan, clock.Now)?.Prayer ?? Core.Domain.Prayer.Dhuhr, clock.Now);
         var notificationIcon = WindowIcon.Picture;
-        _updater = new WinSparkleUpdater(config, localizer.Culture.Name, dispatcher, log);
+        _updater = new AppUpdater(config, dataFolder, dispatcher, log);
+        _updateFlow = new UpdateFlow(_updater, config, localizer, log);
         _updater.Start(preferences.Settings.CheckForUpdates);
         AppDomain.CurrentDomain.ProcessExit += (_, _) => _updater?.Dispose();
-        _updateIcon = new UpdateWindowIcon(WindowIcon.IconFile, log);
-        AppDomain.CurrentDomain.ProcessExit += (_, _) => _updateIcon?.Dispose();
         var updater = _updater;
         var startup = new StartupRegistration(config.AppName, Environment.ProcessPath ?? Path.Combine(root, config.ExecutableName + ".exe"));
         void ShowSetup()

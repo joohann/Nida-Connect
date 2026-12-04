@@ -58,8 +58,7 @@ Until the settings window exists, a fixed place can be set by hand in
 }
 ```
 
-Planned next: choosing a fixed place, sounds from the Nida library without Home Assistant, code signing
-via WinSparkle.
+Planned next: choosing a fixed place, sounds from the Nida library without Home Assistant, code signing.
 
 ## Requirements
 
@@ -98,8 +97,13 @@ Both apps are released together: see Release in the [repository README](../READM
   self-contained for x64 and ARM64, builds a per-user installer for each with
   [Inno Setup](https://jrsoftware.org/isinfo.php) (no administrator rights needed) and puts both in a draft release.
 - `scripts/release.sh` signs them with the EdDSA key from the Keychain (account `update.keyAccount`) and writes
-  `windows/appcast.xml`. The notes are the `### Windows` part of the version's section in the root `CHANGELOG.md`.
-- The app checks for updates with [WinSparkle](https://winsparkle.org) once a day.
+  `windows/appcast.xml`, and signs the appcast itself into `windows/appcast.xml.signature`. The notes are the
+  `### Windows` part of the version's section in the root `CHANGELOG.md`. Do not edit the appcast by hand afterwards:
+  the signature would no longer match and the app would not trust the feed.
+- The app checks for updates once a day with [NetSparkle](https://github.com/NetSparkleUpdater/NetSparkle), which
+  checks both signatures, and shows them in its own update window (`src/NidaConnect.App/Updates`). It picks the
+  installer for the PC's processor (`sparkle:os` `windows-x64` or `windows-arm64`). Versions up to 1.6.2 used
+  WinSparkle and read the same appcast.
 
 Without GitHub, `NIDA_VM="<Parallels VM name>" scripts/build-vm.sh` builds the installers in a Windows VM; sign them
 with `scripts/release.sh --local`.

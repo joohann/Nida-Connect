@@ -277,5 +277,22 @@
   "times.fetching": "時刻を取得中…",
   "times.unavailable": "現在、礼拝時刻を取得できません。再試行しています…",
   "tray.hours": "{0}h",
-  "update.available": "バージョン{0}が利用可能"
+  "update.available": "バージョン{0}が利用可能",
+  "update.checkFailed": "アップデートを確認できませんでした。後でもう一度お試しください。",
+  "update.checking": "アップデートを確認中…",
+  "update.detail": "現在のバージョンは {0} です。ダウンロードサイズは {1} MB です。",
+  "update.detailNoSize": "現在のバージョンは {0} です。",
+  "update.downloading": "{0} をダウンロード中",
+  "update.heading": "{0} {1} が利用可能です",
+  "update.install": "インストールして再起動",
+  "update.installing": "{0} をインストール中",
+  "update.installingDetail": "{0} を終了し、アップデートをインストールしてから再び開きます。",
+  "update.later": "後で",
+  "update.problem.download": "ダウンロードが完了しませんでした。接続を確認して、もう一度お試しください。",
+  "update.problem.install": "インストーラーを起動できませんでした。後でもう一度お試しください。",
+  "update.problem.signature": "ダウンロードを検証できなかったため、インストールしませんでした。",
+  "update.progress": "{0} / {1} MB",
+  "update.skip": "このバージョンをスキップ",
+  "update.upToDate": "{0} {1} は最新バージョンです。",
+  "update.windowTitle": "{0} のアップデート"
 }

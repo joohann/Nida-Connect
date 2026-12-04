@@ -277,5 +277,22 @@
   "times.fetching": "جارٍ جلب المواقيت…",
   "times.unavailable": "تعذّر جلب مواقيت الصلاة الآن. جارٍ إعادة المحاولة…",
   "tray.hours": "{0}س",
-  "update.available": "الإصدار {0} متاح"
+  "update.available": "الإصدار {0} متاح",
+  "update.checkFailed": "تعذّر البحث عن تحديثات. حاول لاحقًا.",
+  "update.checking": "جارٍ البحث عن تحديثات…",
+  "update.detail": "لديك الإصدار {0}. حجم التنزيل {1} م.ب.",
+  "update.detailNoSize": "لديك الإصدار {0}.",
+  "update.downloading": "جارٍ تنزيل {0}",
+  "update.heading": "يتوفر {0} {1}",
+  "update.install": "ثبّت وأعد التشغيل",
+  "update.installing": "جارٍ تثبيت {0}",
+  "update.installingDetail": "يُغلق {0} ويثبّت التحديث ثم يفتح من جديد.",
+  "update.later": "لاحقًا",
+  "update.problem.download": "لم يكتمل التنزيل. تحقق من الاتصال وحاول مرة أخرى.",
+  "update.problem.install": "تعذّر تشغيل برنامج التثبيت. حاول لاحقًا.",
+  "update.problem.signature": "تعذّر التحقق من التنزيل، لذلك لم يُثبَّت.",
+  "update.progress": "{0} من {1} م.ب",
+  "update.skip": "تخطَّ هذا الإصدار",
+  "update.upToDate": "{0} {1} هو أحدث إصدار.",
+  "update.windowTitle": "تحديث {0}"
 }

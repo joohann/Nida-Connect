@@ -277,5 +277,22 @@
   "times.fetching": "Obteniendo los horarios…",
   "times.unavailable": "No se pueden obtener los horarios de oración ahora. Reintentando…",
   "tray.hours": "{0}h",
-  "update.available": "Versión {0} disponible"
+  "update.available": "Versión {0} disponible",
+  "update.checkFailed": "No se pudieron buscar actualizaciones. Inténtalo más tarde.",
+  "update.checking": "Buscando actualizaciones…",
+  "update.detail": "Tienes la versión {0}. La descarga ocupa {1} MB.",
+  "update.detailNoSize": "Tienes la versión {0}.",
+  "update.downloading": "Descargando {0}",
+  "update.heading": "{0} {1} está disponible",
+  "update.install": "Instalar y reiniciar",
+  "update.installing": "Instalando {0}",
+  "update.installingDetail": "{0} se cierra, instala la actualización y se vuelve a abrir.",
+  "update.later": "Más tarde",
+  "update.problem.download": "La descarga no terminó. Comprueba la conexión e inténtalo de nuevo.",
+  "update.problem.install": "El instalador no pudo iniciarse. Inténtalo más tarde.",
+  "update.problem.signature": "No se pudo verificar la descarga, así que no se instaló.",
+  "update.progress": "{0} de {1} MB",
+  "update.skip": "Omitir esta versión",
+  "update.upToDate": "{0} {1} es la versión más reciente.",
+  "update.windowTitle": "Actualización de {0}"
 }

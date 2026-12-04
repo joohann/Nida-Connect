@@ -277,5 +277,22 @@
   "times.fetching": "Vakitler alınıyor…",
   "times.unavailable": "Namaz vakitleri şu anda alınamıyor. Yeniden deneniyor…",
   "tray.hours": "{0}sa",
-  "update.available": "{0} sürümü mevcut"
+  "update.available": "{0} sürümü mevcut",
+  "update.checkFailed": "Güncellemeler aranamadı. Daha sonra yeniden deneyin.",
+  "update.checking": "Güncellemeler aranıyor…",
+  "update.detail": "Sizdeki sürüm {0}. İndirme boyutu {1} MB.",
+  "update.detailNoSize": "Sizdeki sürüm {0}.",
+  "update.downloading": "{0} indiriliyor",
+  "update.heading": "{0} {1} kullanıma sunuldu",
+  "update.install": "Yükle ve yeniden başlat",
+  "update.installing": "{0} yükleniyor",
+  "update.installingDetail": "{0} kapanır, güncellemeyi yükler ve yeniden açılır.",
+  "update.later": "Daha sonra",
+  "update.problem.download": "İndirme tamamlanamadı. Bağlantıyı kontrol edip yeniden deneyin.",
+  "update.problem.install": "Yükleyici başlatılamadı. Daha sonra yeniden deneyin.",
+  "update.problem.signature": "İndirilen dosya doğrulanamadı, bu yüzden yüklenmedi.",
+  "update.progress": "{0} / {1} MB",
+  "update.skip": "Bu sürümü atla",
+  "update.upToDate": "{0} {1} en yeni sürüm.",
+  "update.windowTitle": "{0} güncellemesi"
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Publishes release v<version> of both apps, once the Mac has signed them:
 #   1. the tag v<version> is pushed, and GitHub builds the Windows installers into a draft release;
-#   2. windows/scripts/release.sh signs them and writes windows/appcast.xml;
+#   2. windows/scripts/release.sh signs them and writes and signs windows/appcast.xml;
 #   3. macos/scripts/package.sh builds the dmg, writes macos/appcast.xml and uploads the dmg to the draft;
 #   4. this script checks that the draft holds exactly the signed dmg and both installers, publishes it with the
 #      notes from CHANGELOG.md, checks every download in both appcasts and only then commits and pushes the appcasts,
@@ -34,8 +34,11 @@ for APPCAST in "${APPCASTS[@]}"; do
   grep -q "<sparkle:version>$VERSION</sparkle:version>" "$APPCAST" 2>/dev/null \
     || { echo "$APPCAST is not for $VERSION." >&2; exit 1; }
 done
+# The Windows app trusts the feed only with its signature, which must match the appcast byte for byte.
+[[ -f windows/appcast.xml.signature ]] && (cd windows && source scripts/lib.sh && verify_appcast) \
+  || { echo "windows/appcast.xml.signature is missing or does not match: run windows/scripts/release.sh again." >&2; exit 1; }
 [[ $(git branch --show-current) == main ]] || { echo "Publish from main." >&2; exit 1; }
-[[ -z $(git status --porcelain | grep -v -e ' macos/appcast.xml$' -e ' windows/appcast.xml$' || true) ]] \
+[[ -z $(git status --porcelain | grep -v -e ' macos/appcast.xml$' -e ' windows/appcast.xml$' -e ' windows/appcast.xml.signature$' || true) ]] \
   || { echo "Commit or set aside other changes first." >&2; exit 1; }
 git fetch -q origin main
 [[ $(git rev-parse HEAD) == $(git rev-parse origin/main) ]] || { echo "main differs from origin/main: push or pull first." >&2; exit 1; }
@@ -64,7 +67,7 @@ for URL in $(grep -ho '<enclosure url="[^"]*"' "${APPCASTS[@]}" | sed 's/.*url="
   echo "Reachable: $URL"
 done
 
-git add "${APPCASTS[@]}"
+git add "${APPCASTS[@]}" windows/appcast.xml.signature
 git commit -q -m "Publish the appcasts for $VERSION"
 git push -q origin main
 echo "Published $DISPLAY_NAME $VERSION: https://github.com/$REPOSITORY/releases/tag/$TAG"

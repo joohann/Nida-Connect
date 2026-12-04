@@ -277,5 +277,22 @@
   "times.fetching": "Tijden ophalen…",
   "times.unavailable": "De gebedstijden kunnen nu niet worden opgehaald. Opnieuw proberen…",
   "tray.hours": "{0}u",
-  "update.available": "Versie {0} beschikbaar"
+  "update.available": "Versie {0} beschikbaar",
+  "update.checkFailed": "Zoeken naar updates lukte niet. Probeer het later opnieuw.",
+  "update.checking": "Zoeken naar updates…",
+  "update.detail": "Je hebt {0}. De download is {1} MB.",
+  "update.detailNoSize": "Je hebt {0}.",
+  "update.downloading": "{0} downloaden",
+  "update.heading": "{0} {1} is beschikbaar",
+  "update.install": "Installeer en herstart",
+  "update.installing": "{0} installeren",
+  "update.installingDetail": "{0} sluit, installeert de update en opent weer.",
+  "update.later": "Later",
+  "update.problem.download": "De download is niet afgemaakt. Controleer de verbinding en probeer het opnieuw.",
+  "update.problem.install": "Het installatieprogramma kon niet starten. Probeer het later opnieuw.",
+  "update.problem.signature": "De download kon niet worden gecontroleerd en is daarom niet geïnstalleerd.",
+  "update.progress": "{0} van {1} MB",
+  "update.skip": "Sla deze versie over",
+  "update.upToDate": "{0} {1} is de nieuwste versie.",
+  "update.windowTitle": "{0}-update"
 }

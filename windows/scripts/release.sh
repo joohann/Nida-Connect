@@ -32,13 +32,14 @@ for ARCH in x64 arm64; do
   echo "Installer: $FILE ($(du -h "$FILE" | cut -f1))"
 done
 
-# Appcast for WinSparkle: each installer is signed with the EdDSA key in the Keychain.
+# Appcast for the app's updater (NetSparkle; WinSparkle in 1.6.2 and older): each installer is signed with the
+# EdDSA key in the Keychain, and so is the appcast itself (appcast.xml.signature).
 SPARKLE=$(sparkle_dir)
 ACCOUNT=$(cfg update.keyAccount)
 NOTES=$(platform_notes "$VERSION" Windows)
 [[ -n "$NOTES" ]] || { echo "CHANGELOG.md has no '### Windows' in the section '## [$VERSION]'." >&2; exit 1; }
-# WinSparkle shows the description as a web page in the update window: only this version's notes, as simple HTML
-# in the Windows font (a link to the release would show the whole GitHub page).
+# The description holds only this version's notes, as simple HTML: the app reads the headings, items and bold text
+# from it, and older versions (WinSparkle) show it as a web page in the Windows font.
 NOTES_HTML=$(notes_html <<<"$NOTES")
 ENCLOSURES=""
 for ARCH in x64 arm64; do
@@ -64,4 +65,6 @@ $ENCLOSURES    </item>
   </channel>
 </rss>
 XML
-echo "Appcast: windows/appcast.xml. Check it, then publish with scripts/publish.sh at the root of the repository."
+sign_appcast
+echo "Appcast: windows/appcast.xml, signed in appcast.xml.signature. Check it without changing it (a change breaks"
+echo "the signature: run this script again instead), then publish with scripts/publish.sh at the root of the repository."
