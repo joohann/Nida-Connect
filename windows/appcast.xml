@@ -3,25 +3,20 @@
   <channel>
     <title>Nida Connect</title>
     <item>
-      <title>Nida Connect 1.6.0</title>
-      <pubDate>Sun, 29 Nov 2026 17:49:49 +0000</pubDate>
-      <sparkle:version>1.6.0</sparkle:version>
-      <sparkle:shortVersionString>1.6.0</sparkle:shortVersionString>
+      <title>Nida Connect 1.6.1</title>
+      <pubDate>Fri, 04 Dec 2026 22:20:26 +0000</pubDate>
+      <sparkle:version>1.6.1</sparkle:version>
+      <sparkle:shortVersionString>1.6.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>10.0.22000.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><style>:root{color-scheme:light}body{background:#fff;font-family:"Segoe UI Variable Text","Segoe UI",sans-serif;font-size:13px;line-height:1.45;color:#1a1a1a;margin:10px 12px}h3{font-size:14px;font-weight:600;margin:12px 0 4px}h3:first-child{margin-top:0}ul{margin:0;padding-left:18px}li{margin:4px 0}</style></head><body><h3>New</h3>
+      <description><![CDATA[<html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><style>:root{color-scheme:light}body{background:#fff;font-family:"Segoe UI Variable Text","Segoe UI",sans-serif;font-size:13px;line-height:1.45;color:#1a1a1a;margin:10px 12px}h3{font-size:14px;font-weight:600;margin:12px 0 4px}h3:first-child{margin-top:0}ul{margin:0;padding-left:18px}li{margin:4px 0}</style></head><body><h3>Fixed</h3>
 <ul>
-<li><b>The time in the taskbar.</b> Settings, Taskbar, Style has the Mac's five styles: Icon only, Prayer time, Compact, With name and Precise. The label sits in the taskbar left of the icons, like the clock: the prayer's name over its time or countdown, orange and red at the pre-adhans and gold at the adhan. A click opens the panel. If Windows does not allow the label, the icon shows the minutes or the time instead.</li>
-</ul>
-<h3>Fixed</h3>
-<ul>
-<li><b>Back after an update.</b> After installing an update the app starts again by itself, so the prayer times stay next to the clock.</li>
-<li><b>Refresh turns.</b> The refresh button in the panel turns once around its middle, as on the Mac.</li>
-<li><b>Survives an Explorer restart.</b> The app no longer quits when Explorer restarts while the countdown is ticking; the icon and the label come back with the new taskbar.</li>
+<li><b>Tidy update window.</b> The update window shows only the notes of the new version, in the Windows font, instead of the whole release page.</li>
+<li><b>Nida icon in the update window.</b> The update window has the Nida icon in its title bar and on the taskbar instead of a gear.</li>
 </ul>
 </body></html>
 ]]></description>
-      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.6.0/NidaConnect-1.6.0-setup-x64.exe" sparkle:os="windows-x64" type="application/octet-stream" sparkle:installerArguments="/SILENT /SP- /NOICONS" sparkle:edSignature="KaNJTfiCm820fQURURIsuOtsuX+VXccNgqgQ7mITNWRZfti99SG+cs/49Au74LYXQfabkHBrhH2ezD2GmFpEDA==" length="63944451"/>
-      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.6.0/NidaConnect-1.6.0-setup-arm64.exe" sparkle:os="windows-arm64" type="application/octet-stream" sparkle:installerArguments="/SILENT /SP- /NOICONS" sparkle:edSignature="Q+bYtBEo1G+6aItWuV3vltDjvCU7cN5ezgPZpqv9oNBwINQo/+wfw8B9QUpyKPTKHUbKg+arbUlY5qZ2xOJPCA==" length="60582491"/>
+      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.6.1/NidaConnect-1.6.1-setup-x64.exe" sparkle:os="windows-x64" type="application/octet-stream" sparkle:installerArguments="/SILENT /SP- /NOICONS" sparkle:edSignature="fE9ocUkkEa5LfHVI/xy+GnQapebbAl+O/dDm9P9fw++hy2NqCSSqEWeEZ5BvxNkvfM1dRO8MJdsQOgLkOQRrAQ==" length="63963413"/>
+      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.6.1/NidaConnect-1.6.1-setup-arm64.exe" sparkle:os="windows-arm64" type="application/octet-stream" sparkle:installerArguments="/SILENT /SP- /NOICONS" sparkle:edSignature="puiMkzhPVeo8CPBVK1Rhi6hv7dia9/fQDwdq5GHKv1Kdjviw85IR8ALResup1wLiHINWJ5JC8xcXVu7kT8olBQ==" length="60579403"/>
     </item>
   </channel>
 </rss>

@@ -4,21 +4,21 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
   <channel>
     <title>Nida Connect</title>
     <item>
-      <title>Nida Connect 1.6.0</title>
-      <pubDate>Sun, 29 Nov 2026 17:51:08 +0000</pubDate>
-      <sparkle:version>1.6.0</sparkle:version>
-      <sparkle:shortVersionString>1.6.0</sparkle:shortVersionString>
+      <title>Nida Connect 1.6.1</title>
+      <pubDate>Fri, 04 Dec 2026 22:21:55 +0000</pubDate>
+      <sparkle:version>1.6.1</sparkle:version>
+      <sparkle:shortVersionString>1.6.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/joohann/Nida-Connect/releases/tag/v1.6.0</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://github.com/joohann/Nida-Connect/releases/tag/v1.6.1</sparkle:fullReleaseNotesLink>
       <description sparkle:format="markdown"><![CDATA[
-### Fixed
+### Changed
 
-- **Refresh turns smoothly.** The refresh button in the menu turns once around its middle and ends upright, instead of wobbling and turning back.
+- **No changes on the Mac.** This version only brings fixes for the Windows app; both apps keep the same version number.
 ]]></description>
-      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.6.0/NidaConnect-1.6.0.dmg" type="application/octet-stream" sparkle:edSignature="AVo/greNuZB7WjgHUhCoilIb8D5sdZrNbeAs6WugQ5TJ7I22WkOsOg/lQaG+x/SJTC+5HjctRHkQCzSUXXpfAA==" length="3972341"></enclosure>
+      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.6.1/NidaConnect-1.6.1.dmg" type="application/octet-stream" sparkle:edSignature="mOGXM4C+aqgwBESL+QXt2a4bYmF8XQI9Fqto8IjashWqbARfuV2bdNotNiec3oKvqyvQl91acPQsTNv9DHHJBg==" length="3972313"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: duH1JpbP33Ni1KJt9LAA7XtDgEODrR1hXE1LjlVUfYFjPdVoflSYUEvj7iC9fh8fkzk2yp3amlfHR05cg7cFAw==
-length: 1390
+edSignature: Ha3uW5Kq64m9sZv+A2b42FGWkFpjfOKgsDwm3gjkFRPHpF2Y7tYiSn4oOVIWyS9eMbfGr28cklZNEMnDyPLzBQ==
+length: 1367
 -->
