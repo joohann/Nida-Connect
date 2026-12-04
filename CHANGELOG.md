@@ -4,6 +4,21 @@ One changelog for both apps. Each version has a section `## [<version>] - <date>
 their own headings are `####`. Earlier versions: [`macos/CHANGELOG.md`](macos/CHANGELOG.md) (up to 1.4.2) and
 [`windows/CHANGELOG.md`](windows/CHANGELOG.md) (0.1.0).
 
+## [1.6.1] - 2026-12-04
+
+### Mac
+
+#### Changed
+
+- **No changes on the Mac.** This version only brings fixes for the Windows app; both apps keep the same version number.
+
+### Windows
+
+#### Fixed
+
+- **Tidy update window.** The update window shows only the notes of the new version, in the Windows font, instead of the whole release page.
+- **Nida icon in the update window.** The update window has the Nida icon in its title bar and on the taskbar instead of a gear.
+
 ## [1.6.0] - 2026-11-29
 
 ### Mac
