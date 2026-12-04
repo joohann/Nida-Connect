@@ -4,21 +4,21 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
   <channel>
     <title>Nida Connect</title>
     <item>
-      <title>Nida Connect 1.6.2</title>
-      <pubDate>Fri, 04 Dec 2026 22:36:01 +0000</pubDate>
-      <sparkle:version>1.6.2</sparkle:version>
-      <sparkle:shortVersionString>1.6.2</sparkle:shortVersionString>
+      <title>Nida Connect 1.7.0</title>
+      <pubDate>Fri, 04 Dec 2026 23:21:31 +0000</pubDate>
+      <sparkle:version>1.7.0</sparkle:version>
+      <sparkle:shortVersionString>1.7.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/joohann/Nida-Connect/releases/tag/v1.6.2</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://github.com/joohann/Nida-Connect/releases/tag/v1.7.0</sparkle:fullReleaseNotesLink>
       <description sparkle:format="markdown"><![CDATA[
 ### Changed
 
-- **No changes on the Mac.** This version only brings a fix for the Windows app; both apps keep the same version number.
+- **No changes on the Mac.** This version only brings changes to the Windows app; both apps keep the same version number.
 ]]></description>
-      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.6.2/NidaConnect-1.6.2.dmg" type="application/octet-stream" sparkle:edSignature="EoXKP838bAKRLfmzPUZLo1c2MBmlMHkjuAP5pCH8KKiYWg9w7LnKGF5kJFm14SLRzJBtxQuAyqYjPBjRE/2+DA==" length="3972321"></enclosure>
+      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.7.0/NidaConnect-1.7.0.dmg" type="application/octet-stream" sparkle:edSignature="2UPcWbNE+i8porC2GMf7943P0spbRZbOrdEIJgcKcAvVvGF9sejgw8OnPZI83Pgtrqh/l1fciB/MC2d5lKHPCA==" length="3972296"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: QSLlFMrbRgY3pzSkOCMDGY7R4Ekxg1OxFZ8Qp6qKrnWSgpTGQeBo0D+A8IR29H/4wSdGGNS2gXoHt04RVR3EAA==
-length: 1367
+edSignature: f1vT5GnutjBkR3O/XU8S64FlofXgjuZLmp1339juHOsWLO/UCXJo0obQsv+7appUKKXN2qvbIGcXYmQMgedICw==
+length: 1368
 -->

@@ -3,19 +3,21 @@
   <channel>
     <title>Nida Connect</title>
     <item>
-      <title>Nida Connect 1.6.2</title>
-      <pubDate>Fri, 04 Dec 2026 22:34:41 +0000</pubDate>
-      <sparkle:version>1.6.2</sparkle:version>
-      <sparkle:shortVersionString>1.6.2</sparkle:shortVersionString>
+      <title>Nida Connect 1.7.0</title>
+      <pubDate>Fri, 04 Dec 2026 23:20:18 +0000</pubDate>
+      <sparkle:version>1.7.0</sparkle:version>
+      <sparkle:shortVersionString>1.7.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>10.0.22000.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><style>:root{color-scheme:light}body{background:#fff;font-family:"Segoe UI Variable Text","Segoe UI",sans-serif;font-size:13px;line-height:1.45;color:#1a1a1a;margin:10px 12px}h3{font-size:14px;font-weight:600;margin:12px 0 4px}h3:first-child{margin-top:0}ul{margin:0;padding-left:18px}li{margin:4px 0}</style></head><body><h3>Fixed</h3>
+      <description><![CDATA[<html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><style>:root{color-scheme:light}body{background:#fff;font-family:"Segoe UI Variable Text","Segoe UI",sans-serif;font-size:13px;line-height:1.45;color:#1a1a1a;margin:10px 12px}h3{font-size:14px;font-weight:600;margin:12px 0 4px}h3:first-child{margin-top:0}ul{margin:0;padding-left:18px}li{margin:4px 0}</style></head><body><h3>New</h3>
 <ul>
-<li><b>Dark title bars.</b> In dark mode the title bars of Settings, Connect and Setup are dark too, instead of light above dark content.</li>
+<li><b>Own update window.</b> Updates now show in a window in the app's own style, in light and dark mode and in your language: the new version with its notes, then the download with a progress bar. Skip a version, install it later, or install and restart at once.</li>
+<li><b>Safer updates.</b> Besides the installer, the update list itself is now signed and checked, and the app picks the installer that fits your PC (Intel/AMD or ARM).</li>
+<li><b>Check now shows the result.</b> In Settings, Check now says when you already have the newest version, or when checking did not work.</li>
 </ul>
 </body></html>
 ]]></description>
-      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.6.2/NidaConnect-1.6.2-setup-x64.exe" sparkle:os="windows-x64" type="application/octet-stream" sparkle:installerArguments="/SILENT /SP- /NOICONS" sparkle:edSignature="IwLtv1F8M5uQ+wD51mjaVtiJUR30NlbBypdzB4lNemcmsV8Nz3r9EGmWgJiQ3Jv9q4cYkU/RYl/n02n76YIlAg==" length="63959886"/>
-      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.6.2/NidaConnect-1.6.2-setup-arm64.exe" sparkle:os="windows-arm64" type="application/octet-stream" sparkle:installerArguments="/SILENT /SP- /NOICONS" sparkle:edSignature="gLAyosDPHKxiB1dGq8ubLHJhJge09rT1LYCf0gDVFll295P3BBJESAjoi237aE0mpgf542g3yXYytvf1GKIsAw==" length="60580903"/>
+      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.7.0/NidaConnect-1.7.0-setup-x64.exe" sparkle:os="windows-x64" type="application/octet-stream" sparkle:installerArguments="/SILENT /SP- /NOICONS" sparkle:edSignature="8yp30rEgXyK0lNzHKhnBZa7PwC/A08epWGq/PZ2YjfgS/EjFgWU3Dk/fBLt3Toqxih4m3RdRIIQatdcWgl6UAw==" length="63259384"/>
+      <enclosure url="https://github.com/joohann/Nida-Connect/releases/download/v1.7.0/NidaConnect-1.7.0-setup-arm64.exe" sparkle:os="windows-arm64" type="application/octet-stream" sparkle:installerArguments="/SILENT /SP- /NOICONS" sparkle:edSignature="4YLoXKZ2tNxh/57K1g8zHtqFavahEWCtDK+QDduf3D7sjZ97zdLTVGYivUVTsH/PUgAYqeFIcBcj77fbBfVhCQ==" length="59953608"/>
     </item>
   </channel>
 </rss>
