@@ -4,6 +4,20 @@ One changelog for both apps. Each version has a section `## [<version>] - <date>
 their own headings are `####`. Earlier versions: [`macos/CHANGELOG.md`](macos/CHANGELOG.md) (up to 1.4.2) and
 [`windows/CHANGELOG.md`](windows/CHANGELOG.md) (0.1.0).
 
+## [1.6.2] - 2026-12-04
+
+### Mac
+
+#### Changed
+
+- **No changes on the Mac.** This version only brings a fix for the Windows app; both apps keep the same version number.
+
+### Windows
+
+#### Fixed
+
+- **Dark title bars.** In dark mode the title bars of Settings, Connect and Setup are dark too, instead of light above dark content.
+
 ## [1.6.1] - 2026-12-04
 
 ### Mac
